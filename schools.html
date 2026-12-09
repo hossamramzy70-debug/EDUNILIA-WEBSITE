@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solutions for schools — EDUNILIA Technology</title>
+<meta name="claude:search" content="EDUNILIA solutions for public and private schools and education administrations, built on KEDU SCHOOL OS. Shows the features available today and the planned ones with their real status, with demo and subscription requests, in Arabic and English.">
+<meta name="description" content="School management for public and private schools: student affairs, attendance, grades, reports, parent portal, fees and smart announcements.">
+<meta name="theme-color" content="#084DA2">
+<link rel="icon" href="logos/edunilia-mark.webp">
+<link rel="stylesheet" href="themes/edunilia.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="schools" data-title="pg_schools">
+<style>
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.types span{padding:8px 16px;border-radius:999px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.3);font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ft2{display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.ft2 .ico{flex:none;width:42px;height:42px;padding:9px;border-radius:12px;color:#0E8FA6;background:#E8F7F6}
+.ft2.pl2{background:#FAFBFC;border-style:dashed}.ft2.pl2 .ico{color:#8A6416;background:#FFF4DC}
+.ft2 b{display:block;font-size:15px;line-height:1.35}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:34px;padding:26px;border-radius:22px;color:#fff;background:linear-gradient(110deg,#0A4E70,#0B7C99)}
+.cta h3{margin:0;font-size:24px}
+</style>
+<section class="phero"><div class="wrap"><div class="crumbs"><a href="index.html" data-i18n="home"></a><span>/</span><span data-i18n="pg_schools"></span></div>
+ <h1 data-i18n="pg_schools"></h1><p data-i18n="sch_lead"></p><div class="types" id="types"></div></div></section>
+<main class="wrap" style="padding-block:10px 64px">
+ <p class="kicker" data-i18n="sch_avail"></p>
+ <div class="feats" id="avail"></div>
+ <p class="kicker" style="margin-top:30px" data-i18n="sch_plan"></p>
+ <div class="feats" id="plan"></div>
+ <div class="cta"><h3 data-i18n="b_demo"></h3><div class="acts"><button class="btn gold" type="button" data-demo data-p="KEDU SCHOOL OS" data-i18n="b_demo"></button><a class="btn line" href="plans.html" data-i18n="sch_sub"></a></div></div>
+</main>
+<script src="localization/strings.js"></script>
+<script src="products/products.js"></script>
+<script src="products/catalog.js"></script>
+<script src="components/shell.js"></script>
+<script>
+{
+const E = window.EDU, C = window.EDU_CATALOG, { esc, ico, t } = E;
+E.onRender(() => {
+  const ar = E.lang === 'ar', f = st => C.schoolFeatures.filter(x => x[1] === st).map(([i, s, a, e]) => `<div class="ft2${st === 'planned' ? ' pl2' : ''}">${ico(i)}<div><b>${esc(ar ? a : e)}</b>${st === 'planned' ? `<span class="tag t-dev">${esc(t('sch_plan'))}</span>` : `<span class="tag t-live">${esc(t('live'))}</span>`}</div></div>`).join('');
+  document.getElementById('avail').innerHTML = f('available');
+  document.getElementById('plan').innerHTML = f('planned');
+  document.getElementById('types').innerHTML = C.schoolTypes.map(([a, e]) => `<span>${esc(ar ? a : e)}</span>`).join('');
+});
+}
+</script>
+</body>
+</html>

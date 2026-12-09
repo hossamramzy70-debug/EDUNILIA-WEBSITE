@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sectors — EDUNILIA Technology</title>
+<meta name="claude:search" content="EDUNILIA Technology business sectors page: EdTech, cloud and digital platforms, software development, AI and data, and business transformation. Each sector has its own view with what is delivered and related products, in Arabic and English.">
+<meta name="description" content="EDUNILIA Technology sectors: EdTech, Cloud & Digital Platforms, Software Development, AI & Data, Business Transformation.">
+<meta name="theme-color" content="#084DA2">
+<link rel="icon" href="logos/edunilia-mark.webp">
+<link rel="stylesheet" href="themes/edunilia.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="sector" data-title="pg_sector">
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:-34px;position:relative;z-index:2}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:14.5px;box-shadow:0 8px 20px rgb(8 77 162/.08)}
+.tabs a .ico{width:20px;height:20px;color:#0E8FA6}
+.tabs a[aria-current=true]{background:linear-gradient(180deg,#F0D89A,var(--gold));border-color:transparent;color:#1d2a33}
+.tabs a[aria-current=true] .ico{color:#1d2a33}
+.sx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start;margin-top:22px}
+.sx .big{width:72px;height:72px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(140deg,var(--teal),var(--sapph));box-shadow:0 14px 30px rgb(8 77 162/.25)}
+.sx h2{margin-top:16px}
+.sx .long{font-size:18px;color:var(--mute);margin:0 0 20px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.caps li{display:flex;gap:10px;align-items:center;padding:14px 16px;border-radius:14px;background:#F4FAFB;border:1px solid var(--line);font-weight:600}
+.caps li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgb(212 175 103/.2)}
+.rel{display:grid;gap:10px}
+.rel .card{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.rel b{direction:ltr}
+@media(max-width:860px){.sx{grid-template-columns:1fr}}
+</style>
+<section class="phero"><div class="wrap"><div class="crumbs"><a href="index.html" data-i18n="home"></a><span>/</span><span data-i18n="pg_sector"></span></div><h1 data-i18n="pg_sector"></h1><p data-i18n="hero_lead"></p></div></section>
+<main class="wrap" style="padding-bottom:64px">
+ <nav class="tabs" id="tabs" aria-label="Sectors"></nav>
+ <article class="sx" id="sx" aria-live="polite"></article>
+</main>
+<script src="localization/strings.js"></script>
+<script src="products/products.js"></script>
+<script src="products/catalog.js"></script>
+<script src="components/shell.js"></script>
+<script>
+{
+const E = window.EDU, C = window.EDU_CATALOG, P = window.EDU_PRODUCTS, { esc, ico, t } = E;
+const ST = { live: 't-live', dev: 't-dev', soon: 't-soon' };
+const cur = () => C.sectors.find(s => '#' + s.id === location.hash) || C.sectors[0];
+function draw() {
+  const s = cur(), x = s[E.lang] || s.en;
+  document.getElementById('tabs').innerHTML = C.sectors.map(o => `<a href="#${o.id}" aria-current="${o === s}">${ico(o.icon)}<span>${esc(t(o.key))}</span></a>`).join('');
+  document.getElementById('sx').innerHTML = `<div><svg class="ico big" aria-hidden="true"><use href="icons/sprite.svg#i-${s.icon}"/></svg><h2>${esc(t(s.key))}</h2><p class="long">${esc(x.long)}</p>
+    <p class="kicker">${esc(t('sec_caps'))}</p><ul class="caps">${x.caps.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+    <div class="rel"><p class="kicker">${esc(t('sec_prod'))}</p>${s.products.map(id => P.find(p => p.id === id)).filter(Boolean).map(p => `<div class="card"><div><b>${esc(p.name)}</b><div style="color:var(--mute);font-size:14px">${esc(t(p.desc))}</div></div><span class="tag ${ST[p.status]}">${esc(t(p.status === 'live' ? 'live' : p.status))}</span></div>`).join('')}
+    <button class="btn gold" type="button" data-demo data-msg="${esc(t(s.key))}">${esc(t('b_demo'))}</button></div>`;
+}
+E.onRender(draw);
+addEventListener('hashchange', () => { draw(); scrollTo({ top: 0 }); });
+}
+</script>
+</body>
+</html>

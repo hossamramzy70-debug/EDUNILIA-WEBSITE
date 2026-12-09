@@ -1,6 +1,16 @@
 /* EDUNILIA — نصوص الموقع بالعربية والإنجليزية. عدّل النص هنا فقط، بدون لمس التصميم. */
 window.EDU_I18N = {
   en: {
+    nav_plans: 'Plans', other: 'Other', pg_sector: 'Business sectors', sec_caps: 'What we deliver', sec_prod: 'Related products',
+    pg_schools: 'Solutions for schools', sch_lead: 'For public and private schools, every stage, multi-stage, language and technical schools, and education administrations.',
+    sch_avail: 'Available now in KEDU SCHOOL OS V50', sch_plan: 'Planned', sch_types: 'Built for', sch_sub: 'Request subscription',
+    pg_plans: 'Plans and subscriptions', plans_lead: 'Prices are confirmed for each institution after a short call. Build your request below and send it.',
+    price_tbd: 'Price on request', choose: 'Choose this plan', q_t: 'Quote request builder', q_students: 'Number of students', q_branches: 'Number of branches',
+    q_stages: 'Stages', q_services: 'Services needed', q_plan: 'Suggested plan', q_summary: 'Your request', q_send: 'Send request',
+    q_note: 'No prices are shown until the owner approves the price list.', st_kg: 'Kindergarten', st_pri: 'Primary', st_prep: 'Preparatory', st_sec: 'Secondary', st_tech: 'Technical',
+    pg_downloads: 'Download Center', dl_search: 'Search products or platforms', dl_all: 'All', dl_ver: 'Version', dl_date: 'Updated', dl_req: 'Requirements',
+    dl_guide: 'How to use', dl_log: 'Changelog', dl_none: 'No results.', pf_web: 'Web app', pf_pwa: 'Installable app (PWA)', pf_windows: 'Windows', pf_android: 'Android', pf_ios: 'iPhone', pf_ipad: 'iPad',
+    s_more: 'Explore the sector', home: 'Home',
     dir: 'ltr', switch: 'العربية', title: 'EDUNILIA Technology — Empowering Innovation',
     nav_home: 'Home', nav_solutions: 'Solutions', nav_products: 'Products', nav_sectors: 'Sectors', nav_about: 'About',
     nav_contact: 'Contact', nav_downloads: 'Download Center', cta_start: 'Get Started', menu: 'Menu',
@@ -36,6 +46,16 @@ window.EDU_I18N = {
     preview: 'Design preview — phase 1', rights: 'EDUNILIA Technology'
   },
   ar: {
+    nav_plans: 'الباقات', other: 'أخرى', pg_sector: 'قطاعات الأعمال', sec_caps: 'اللي بنقدمه', sec_prod: 'المنتجات المرتبطة',
+    pg_schools: 'حلول المدارس', sch_lead: 'للمدارس الحكومية والخاصة، لكل المراحل، والمدارس متعددة المراحل ومدارس اللغات والتعليم الفني، والإدارات التعليمية.',
+    sch_avail: 'متاح الآن في KEDU SCHOOL OS V50', sch_plan: 'مخطط له', sch_types: 'مناسب لـ', sch_sub: 'طلب اشتراك',
+    pg_plans: 'الباقات والاشتراكات', plans_lead: 'السعر بيتحدد لكل مؤسسة بعد مكالمة قصيرة. جهّز طلبك تحت وابعته.',
+    price_tbd: 'السعر عند الطلب', choose: 'اختر الباقة', q_t: 'جهّز طلب عرض السعر', q_students: 'عدد الطلاب', q_branches: 'عدد الفروع',
+    q_stages: 'المراحل', q_services: 'الخدمات المطلوبة', q_plan: 'الباقة المقترحة', q_summary: 'ملخص طلبك', q_send: 'أرسل الطلب',
+    q_note: 'لا تظهر أسعار إلا بعد اعتماد المالك لقائمة الأسعار.', st_kg: 'رياض الأطفال', st_pri: 'ابتدائي', st_prep: 'إعدادي', st_sec: 'ثانوي', st_tech: 'فني',
+    pg_downloads: 'مركز التحميل', dl_search: 'ابحث باسم المنتج أو المنصة', dl_all: 'الكل', dl_ver: 'الإصدار', dl_date: 'التحديث', dl_req: 'المتطلبات',
+    dl_guide: 'طريقة الاستخدام', dl_log: 'سجل التطوير', dl_none: 'لا توجد نتائج.', pf_web: 'تطبيق الويب', pf_pwa: 'تطبيق قابل للتثبيت (PWA)', pf_windows: 'ويندوز', pf_android: 'أندرويد', pf_ios: 'آيفون', pf_ipad: 'آيباد',
+    s_more: 'تفاصيل القطاع', home: 'الرئيسية',
     dir: 'rtl', switch: 'English', title: 'إيدونيليا للتكنولوجيا — نمكّن الابتكار',
     nav_home: 'الرئيسية', nav_solutions: 'الحلول', nav_products: 'المنتجات', nav_sectors: 'قطاعات الأعمال', nav_about: 'عن الشركة',
     nav_contact: 'تواصل معنا', nav_downloads: 'مركز التحميل', cta_start: 'ابدأ الآن', menu: 'القائمة',

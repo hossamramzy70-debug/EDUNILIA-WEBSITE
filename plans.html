@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plans — EDUNILIA Technology</title>
+<meta name="claude:search" content="EDUNILIA plans page with Standard, Professional, Enterprise and Custom Solutions packages and a quote request builder by number of students, branches, stages and services. Prices are on request; the builder prepares a request summary. Arabic and English.">
+<meta name="description" content="EDUNILIA plans: Standard, Professional, Enterprise and Custom Solutions, with a quote request builder.">
+<meta name="theme-color" content="#084DA2">
+<link rel="icon" href="logos/edunilia-mark.webp">
+<link rel="stylesheet" href="themes/edunilia.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="plans" data-title="pg_plans">
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-40px;position:relative;z-index:2}
+.pn{display:grid;gap:10px;align-content:start;padding:24px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 34px rgb(8 77 162/.08)}
+.pn.hot{border:2px solid var(--gold);box-shadow:0 18px 40px rgb(212 175 103/.25)}
+.pn h3{margin:0;font:800 18px Montserrat,sans-serif;letter-spacing:.04em;color:var(--sapph);direction:ltr;text-align:start}
+.pn .pr{font-size:22px;font-weight:800}
+.pn ul{margin:0;padding-inline-start:1.1em;color:var(--mute);display:grid;gap:4px}
+.pn.on{outline:3px solid var(--teal);outline-offset:2px}
+.qb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;margin-top:40px;align-items:start}
+.qf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qf .w{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #C9DCE6;background:#fff;font-size:14.5px;font-weight:600;cursor:pointer}
+.chips input{width:18px;height:18px;accent-color:var(--teal)}
+.chips label:has(input:checked){border-color:var(--teal);background:#E8F7F6}
+.sum{position:sticky;top:96px;padding:24px;border-radius:20px;color:#fff;background:linear-gradient(140deg,#0A4E70,#0B7C99)}
+.sum h3{margin:0 0 8px}.sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px}.sum dt{color:#BFE3EC}.sum dd{margin:0;font-weight:700}
+.sum .big{font-size:26px;font-weight:800;color:var(--gold2)}
+.sum small{display:block;margin-top:12px;color:#CFE6EE}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.qb{grid-template-columns:1fr}.sum{position:static}}
+@media(max-width:560px){.plans,.qf{grid-template-columns:1fr}}
+</style>
+<section class="phero"><div class="wrap"><div class="crumbs"><a href="index.html" data-i18n="home"></a><span>/</span><span data-i18n="pg_plans"></span></div><h1 data-i18n="pg_plans"></h1><p data-i18n="plans_lead"></p></div></section>
+<main class="wrap" style="padding-bottom:64px">
+ <div class="plans" id="plans"></div>
+ <section class="qb" aria-labelledby="qt">
+  <div class="card"><h2 id="qt" data-i18n="q_t"></h2>
+   <form class="qf" id="qf">
+    <label class="field"><span data-i18n="q_students"></span><input id="qs" type="number" min="1" max="100000" inputmode="numeric" value="600"></label>
+    <label class="field"><span data-i18n="q_branches"></span><input id="qbr" type="number" min="1" max="500" inputmode="numeric" value="1"></label>
+    <fieldset class="field w" style="border:0;padding:0;margin:0"><legend data-i18n="q_stages" style="margin-bottom:6px"></legend><div class="chips" id="stages"></div></fieldset>
+    <fieldset class="field w" style="border:0;padding:0;margin:0"><legend data-i18n="q_services" style="margin-bottom:6px"></legend><div class="chips" id="svcs"></div></fieldset>
+   </form></div>
+  <aside class="sum" aria-live="polite"><h3 data-i18n="q_summary"></h3><dl id="sumL"></dl><div class="big" id="sumP"></div>
+   <button class="btn gold" type="button" id="qsend" data-i18n="q_send" style="margin-top:14px"></button><small data-i18n="q_note"></small></aside>
+ </section>
+</main>
+<script src="localization/strings.js"></script>
+<script src="products/products.js"></script>
+<script src="products/catalog.js"></script>
+<script src="components/shell.js"></script>
+<script>
+{
+const E = window.EDU, C = window.EDU_CATALOG, { esc, t } = E, $ = id => document.getElementById(id);
+const STAGES = ['st_kg', 'st_pri', 'st_prep', 'st_sec', 'st_tech'];
+const state = { plan: '', stages: new Set(['st_prep']), svcs: new Set(['att', 'grades', 'parents']) };
+try { const s = JSON.parse(localStorage.getItem('edu-quote') || 'null'); if (s) { state.plan = s.plan || ''; state.stages = new Set(s.stages); state.svcs = new Set(s.svcs); $('qs').value = s.students; $('qbr').value = s.branches; } } catch (e) {}
+const num = (el, lo, hi) => Math.min(hi, Math.max(lo, Math.round(+el.value || lo)));
+function suggest() {
+  const br = num($('qbr'), 1, 500), n = num($('qs'), 1, 100000), heavy = ['fees', 'accounts', 'ads', 'stores'].some(s => state.svcs.has(s));
+  if (state.plan) return state.plan;
+  if (state.svcs.has('migrate') && br > 3) return 'custom';
+  if (br > 1 || n > 2500) return 'enterprise';
+  return heavy ? 'professional' : 'standard';
+}
+function summary() {
+  const ar = E.lang === 'ar', p = C.plans.find(x => x.id === suggest());
+  const svc = C.services.filter(s => state.svcs.has(s[0])).map(s => ar ? s[1] : s[2]);
+  return { p, rows: [[t('q_students'), num($('qs'), 1, 100000)], [t('q_branches'), num($('qbr'), 1, 500)], [t('q_stages'), [...state.stages].map(t).join('، ') || '—'], [t('q_services'), svc.join('، ') || '—']] };
+}
+function sum() {
+  const { p, rows } = summary(), sel = suggest();
+  $('sumL').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') + `<dt>${esc(t('q_plan'))}</dt><dd>${esc(p.name)}</dd>`;
+  $('sumP').textContent = t('price_tbd');
+  for (const el of document.querySelectorAll('.pn')) el.classList.toggle('on', el.dataset.id === sel);
+  try { localStorage.setItem('edu-quote', JSON.stringify({ plan: state.plan, stages: [...state.stages], svcs: [...state.svcs], students: $('qs').value, branches: $('qbr').value })); } catch (e) {}
+}
+E.onRender(() => {
+  const ar = E.lang === 'ar';
+  $('plans').innerHTML = C.plans.map(p => `<div class="pn${p.id === 'professional' ? ' hot' : ''}" data-id="${p.id}"><h3>${esc(p.name)}</h3><div class="pr">${esc(p.price ?? t('price_tbd'))}</div><ul>${(ar ? p.ar : p.en).map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn line" type="button" data-plan="${p.id}">${esc(t('choose'))}</button></div>`).join('');
+  $('stages').innerHTML = STAGES.map(k => `<label><input type="checkbox" data-st="${k}"${state.stages.has(k) ? ' checked' : ''}>${esc(t(k))}</label>`).join('');
+  $('svcs').innerHTML = C.services.map(([id, a, e]) => `<label><input type="checkbox" data-sv="${id}"${state.svcs.has(id) ? ' checked' : ''}>${esc(ar ? a : e)}</label>`).join('');
+  sum();
+});
+document.addEventListener('change', e => { const x = e.target;
+  if (x.dataset.st) x.checked ? state.stages.add(x.dataset.st) : state.stages.delete(x.dataset.st);
+  if (x.dataset.sv) x.checked ? state.svcs.add(x.dataset.sv) : state.svcs.delete(x.dataset.sv);
+  sum(); });
+$('qf').addEventListener('input', sum);
+document.addEventListener('click', e => { const b = e.target.closest('[data-plan]'); if (!b) return; state.plan = state.plan === b.dataset.plan ? '' : b.dataset.plan; sum(); $('qt').scrollIntoView({ behavior: 'smooth' }); });
+$('qsend').addEventListener('click', () => { const { p, rows } = summary(); E.openDemo('KEDU SCHOOL OS', [p.name, ...rows.map(([k, v]) => k + ': ' + v)].join('\n')); });
+}
+</script>
+</body>
+</html>

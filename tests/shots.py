@@ -3,7 +3,7 @@ import sys,pathlib
 from playwright.sync_api import sync_playwright
 OUT=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/tmp/edu');OUT.mkdir(exist_ok=True)
 BASE='http://localhost:8411/'
-PAGES=['index.html','sector.html#ai','schools.html','plans.html','downloads.html']
+PAGES=['index.html','sector.html#ai','schools.html','plans.html','downloads.html','brand.html']
 errs=[];fails=[]
 def check(c,msg):
     print(('PASS ' if c else 'FAIL ')+msg)

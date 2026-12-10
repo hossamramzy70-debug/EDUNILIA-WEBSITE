@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+// رابط KEDU الرسمي — نفس رابط النشرة الحالية، لا يتغير.
+def APP_URL = "https://script.google.com/macros/s/AKfycbzEf1pow4c1F109Y1fI1pieYa5sN5JFNfG8bqhN-qS2dZJcUS55Y7al0HRiK9_1zd_gVA/exec"
+def ks = System.getenv("KEDU_KEYSTORE_PATH")
+
+android {
+    namespace 'com.edunilia.kedu'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.edunilia.kedu'
+        minSdk 24
+        targetSdk 34
+        versionCode 50
+        versionName '50.0'
+        buildConfigField 'String', 'APP_URL', "\"${APP_URL}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            // يُستخدم مفتاح التوقيع الثابت من أسرار GitHub لو موجود؛ غير كده يتوقّع بمفتاح التجربة.
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("KEDU_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEDU_KEY_ALIAS")
+                keyPassword System.getenv("KEDU_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    lint { abortOnError false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity:1.9.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'com.google.android.material:material:1.12.0'
+}

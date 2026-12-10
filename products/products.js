@@ -1,7 +1,7 @@
 /* EDUNILIA PRODUCT HUB — بيانات المنتجات. الحالة: live متاح، dev قيد التطوير، soon قريبًا.
    لا تضع رابطًا إلا إذا كان معتمدًا وشغالًا فعلًا. */
 window.EDU_PRODUCTS = [
-  { id: 'kedu', name: 'KEDU SCHOOL OS', status: 'live', version: 'V50', updated: '2026-12-09', desc: 'kedu_d',
+  { id: 'kedu', name: 'KEDU SCHOOL OS', status: 'live', version: 'V50', updated: '2026-12-10', desc: 'kedu_d',
     platforms: ['Web', 'PWA', 'Android', 'Windows'],
     open: 'https://script.google.com/macros/s/AKfycbzEf1pow4c1F109Y1fI1pieYa5sN5JFNfG8bqhN-qS2dZJcUS55Y7al0HRiK9_1zd_gVA/exec' },
   { id: '360', name: 'EDUNILIA 360', status: 'soon', desc: 'p_360' },

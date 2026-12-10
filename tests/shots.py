@@ -33,6 +33,7 @@ with sync_playwright() as p:
     pg.click('[data-pf=windows]');check(pg.locator('.dr').count()==1,'download filter')
     pg.click('[data-pf=all]');pg.fill('#q','zzz');check(pg.locator('.dr').count()==0 and 'No results' in pg.inner_text('#list'),'download search empty state')
     check(n0==6,'six download rows')
+    pg.fill('#q','');check(pg.locator('a[download][href$="KEDU-V50.apk"]').count()==1,'android download link')
     pg.goto(BASE+'plans.html');pg.wait_for_timeout(300);pg.fill('#qbr','4');pg.wait_for_timeout(100);check('ENTERPRISE' in pg.inner_text('#sumL'),'quote suggests enterprise for 4 branches')
     pg.click('#qsend');pg.wait_for_timeout(200);check(pg.evaluate("document.getElementById('demo').open") and 'ENTERPRISE' in pg.input_value('#demoMsg'),'quote fills request dialog')
     pg.click('#demoF button[type=submit]');check('fill' in pg.inner_text('#demoS'),'dialog validates')

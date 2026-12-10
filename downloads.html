@@ -49,7 +49,7 @@ function list() {
     return `<div class="dr${url ? '' : ' soon'}">${ico(d.icon)}<div><h3>${esc(d.product)} — ${esc(t('pf_' + d.platform))}</h3>
       <div class="meta">${url ? `<span>${esc(t('dl_ver'))}: ${esc(d.version)}</span><span>${esc(t('dl_date'))}: ${esc(d.date)}</span>` : `<span class="tag t-soon">${esc(t('dl_build'))}</span>`}<span>${esc(t('dl_req'))}: ${esc(x.req)}</span></div>
       ${x.guide ? `<details><summary>${esc(t('dl_guide'))}</summary><p>${esc(x.guide)}</p></details>` : ''}</div>
-      <div class="go">${url ? `<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">${esc(t(d.platform === 'pwa' ? 'install' : 'open_app'))}</a>` : `<span class="tag t-soon">${esc(t('soon'))}</span>`}</div></div>`; }).join('')
+      <div class="go">${url ? (d.file ? `<a class="btn gold" href="${esc(url)}" download>${esc(t('dl_apk'))}</a>` : `<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">${esc(t(d.platform === 'pwa' ? 'install' : 'open_app'))}</a>`) : `<span class="tag t-soon">${esc(t('soon'))}</span>`}</div></div>`; }).join('')
     : `<p class="card">${esc(t('dl_none'))}</p>`;
 }
 E.onRender(() => {

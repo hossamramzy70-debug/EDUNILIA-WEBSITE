@@ -55,7 +55,9 @@ window.EDU_CATALOG = {
       ar: { guide: 'افتح الرابط من Chrome أو Edge، ومن القائمة اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', req: 'Chrome أو Edge على الكمبيوتر أو أندرويد' },
       en: { guide: 'Open the link in Chrome or Edge and choose “Install app” or “Add to Home screen”.', req: 'Chrome or Edge on desktop or Android' } },
     { product: 'KEDU SCHOOL OS', platform: 'windows', icon: 'win', status: 'soon', ar: { req: 'ويندوز 10 أو أحدث + إنترنت' }, en: { req: 'Windows 10 or later + internet' } },
-    { product: 'KEDU SCHOOL OS', platform: 'android', icon: 'phone', status: 'soon', ar: { req: 'أندرويد 8 أو أحدث' }, en: { req: 'Android 8 or later' } },
+    { product: 'KEDU SCHOOL OS', platform: 'android', icon: 'phone', status: 'live', version: 'V50', date: '2026-12-10', url: 'downloads/KEDU-V50.apk', file: true,
+      ar: { guide: 'نزّل الملف، وافتحه من «التنزيلات»، ووافق على «تثبيت التطبيقات من هذا المصدر» لما الموبايل يسألك، وبعدين «تثبيت». التطبيق بيفتح KEDU الرسمي بنفس الحساب والبيانات.', req: 'أندرويد 7 أو أحدث + إنترنت' },
+      en: { guide: 'Download the file, open it from Downloads, allow installing from this source when asked, then tap Install. The app opens the official KEDU with the same account and data.', req: 'Android 7 or later + internet' } },
     { product: 'KEDU SCHOOL OS', platform: 'ios', icon: 'phone', status: 'soon', ar: { req: 'iOS 15 أو أحدث' }, en: { req: 'iOS 15 or later' } },
     { product: 'KEDU SCHOOL OS', platform: 'ipad', icon: 'tablet', status: 'soon', ar: { req: 'iPadOS 15 أو أحدث' }, en: { req: 'iPadOS 15 or later' } }
   ],

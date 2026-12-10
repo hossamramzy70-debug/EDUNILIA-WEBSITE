@@ -1,0 +1,407 @@
+package com.edunilia.kedu;
+
+import android.annotation.SuppressLint;
+import android.app.Dialog;
+import android.app.DownloadManager;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.MimeTypeMap;
+import android.webkit.URLUtil;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
+import androidx.core.splashscreen.SplashScreen;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * KEDU SCHOOL OS for Android: opens the official KEDU link inside the app, so every tab, permission and
+ * update stays exactly as on the web. Adds what a browser gives for free: printing, saving files,
+ * choosing files to upload, opening outside links, popups, back button and an offline screen.
+ */
+public class MainActivity extends AppCompatActivity {
+
+    /** Hosts the app itself is allowed to show. Everything else opens outside (WhatsApp, phone, other sites). */
+    private static final String[] INSIDE_HOSTS = {"script.google.com", "googleusercontent.com", "accounts.google.com", "www.google.com"};
+
+    private WebView web;
+    private View offline;
+    private ProgressBar progress;
+    private Dialog popupDialog;
+    private WebView popupWeb;
+    private ValueCallback<Uri[]> fileCallback;
+    private long lastBack;
+    private boolean splashDone;
+    private String bridgeJs = "";
+
+    private final ActivityResultLauncher<Intent> filePicker = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (fileCallback == null) return;
+                fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result.getResultCode(), result.getData()));
+                fileCallback = null;
+            });
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        super.onCreate(savedInstanceState);
+        splash.setKeepOnScreenCondition(() -> !splashDone);
+        new Handler(Looper.getMainLooper()).postDelayed(() -> splashDone = true, 6000);
+
+        bridgeJs = readAsset("kedu-bridge.js");
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(getColor(R.color.kedu_navy));
+        web = new WebView(this);
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(100);
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.kedu_gold)));
+        root.addView(progress, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
+        offline = buildOffline();
+        root.addView(offline, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+
+        setupWebView(web, false);
+        if (savedInstanceState != null) web.restoreState(savedInstanceState);
+        else loadApp();
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { onBack(); }
+        });
+    }
+
+    private void loadApp() {
+        if (!isOnline()) { showOffline(true); splashDone = true; return; }
+        showOffline(false);
+        web.loadUrl(BuildConfig.APP_URL);
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void setupWebView(WebView w, boolean isPopup) {
+        WebSettings s = w.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setSupportZoom(true);
+        s.setBuiltInZoomControls(true);
+        s.setDisplayZoomControls(false);
+        s.setMediaPlaybackRequiresUserGesture(true);
+        s.setAllowFileAccess(false);
+        s.setAllowContentAccess(true);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
+        s.setSupportMultipleWindows(true);
+        s.setUserAgentString(s.getUserAgentString() + " KEDUApp/" + BuildConfig.VERSION_NAME);
+        w.setBackgroundColor(getColor(R.color.kedu_navy));
+        CookieManager.getInstance().setAcceptCookie(true);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
+
+        Set<String> origins = new HashSet<>();
+        origins.add("https://script.google.com");
+        origins.add("https://*.googleusercontent.com");
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(w, "KeduNative", origins,
+                    (view, message, sourceOrigin, isMainFrame, replyProxy) -> onBridge(view, message.getData()));
+        }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(w, bridgeJs, origins);
+        }
+
+        w.setDownloadListener((url, ua, contentDisposition, mime, length) -> {
+            if (url.startsWith("blob:") || url.startsWith("data:")) return; // handled by the bridge
+            downloadHttp(url, ua, contentDisposition, mime);
+        });
+
+        w.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                Uri u = req.getUrl();
+                if (isInside(u)) return false;
+                openOutside(u);
+                String cur = view.getUrl();
+                if (isPopup && (cur == null || cur.isEmpty() || cur.startsWith("about:"))) closePopup();
+                return true;
+            }
+            @Override public void onPageFinished(WebView view, String url) {
+                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); }
+            }
+            @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                if (!isPopup && req.isForMainFrame()) { showOffline(true); splashDone = true; }
+            }
+        });
+
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override public void onProgressChanged(WebView view, int p) {
+                if (isPopup) return;
+                progress.setProgress(p);
+                progress.setVisibility(p >= 100 ? View.GONE : View.VISIBLE);
+            }
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = cb;
+                Intent i = params.createIntent();
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try { filePicker.launch(i); } catch (ActivityNotFoundException e) { fileCallback = null; return false; }
+                return true;
+            }
+            @Override public boolean onCreateWindow(WebView view, boolean isDialog, boolean userGesture, Message resultMsg) {
+                openPopup(resultMsg);
+                return true;
+            }
+            @Override public void onCloseWindow(WebView window) { if (window == popupWeb) closePopup(); }
+        });
+    }
+
+    /* ---------- popups (print previews, reports) ---------- */
+    private void openPopup(Message resultMsg) {
+        closePopup();
+        popupWeb = new WebView(this);
+        setupWebView(popupWeb, true);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(Color.WHITE);
+        Button close = new Button(this);
+        close.setText(R.string.close);
+        close.setOnClickListener(v -> closePopup());
+        box.addView(close, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        box.addView(popupWeb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        popupDialog = new Dialog(this, android.R.style.Theme_Material_Light_NoActionBar);
+        popupDialog.setContentView(box);
+        popupDialog.setOnDismissListener(d -> destroyPopup());
+        popupDialog.show();
+        WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+        transport.setWebView(popupWeb);
+        resultMsg.sendToTarget();
+    }
+
+    private void closePopup() { if (popupDialog != null) popupDialog.dismiss(); }
+
+    private void destroyPopup() {
+        if (popupWeb != null) { popupWeb.destroy(); popupWeb = null; }
+        popupDialog = null;
+    }
+
+    /* ---------- messages from the page ---------- */
+    private void onBridge(WebView from, String raw) {
+        try {
+            JSONObject o = new JSONObject(raw);
+            switch (o.optString("t")) {
+                case "print": print(from, o.optString("title", "KEDU")); break;
+                case "print-popup": print(popupWeb != null ? popupWeb : from, o.optString("title", "KEDU")); break;
+                case "save": saveBase64(o.optString("name"), o.optString("mime"), o.optString("data")); break;
+                case "download": downloadHttp(o.optString("url"), null, null, null); break;
+                default: break;
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private void print(WebView w, String title) {
+        PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+        String job = (title == null || title.isEmpty() ? "KEDU" : title);
+        pm.print(job, w.createPrintDocumentAdapter(job), new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+    }
+
+    /* ---------- saving files the app generates (Excel, CSV, JSON backups, PDF) ---------- */
+    private void saveBase64(String name, String mime, String data) {
+        try {
+            byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+            String file = cleanName(name, mime);
+            Uri uri;
+            if (Build.VERSION.SDK_INT >= 29) {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Downloads.DISPLAY_NAME, file);
+                v.put(MediaStore.Downloads.MIME_TYPE, mime);
+                v.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/KEDU");
+                uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (uri == null) throw new IllegalStateException();
+                try (OutputStream out = getContentResolver().openOutputStream(uri)) { out.write(bytes); }
+            } else {
+                File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                if (dir != null && !dir.exists()) dir.mkdirs();
+                File f = uniqueFile(dir, file);
+                try (FileOutputStream out = new FileOutputStream(f)) { out.write(bytes); }
+                uri = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
+            }
+            final Uri done = uri;
+            final String mt = mime;
+            runOnUiThread(() -> offerOpen(done, mt, file));
+        } catch (Exception e) {
+            runOnUiThread(() -> Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show());
+        }
+    }
+
+    private void offerOpen(Uri uri, String mime, String file) {
+        com.google.android.material.snackbar.Snackbar.make(web, getString(R.string.saved_to_downloads, file), 6000)
+                .setAction(R.string.open, v -> {
+                    Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    try { startActivity(i); } catch (ActivityNotFoundException e) { Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_SHORT).show(); }
+                }).show();
+    }
+
+    private void downloadHttp(String url, String ua, String disposition, String mime) {
+        try {
+            String name = URLUtil.guessFileName(url, disposition, mime);
+            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+            r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "KEDU/" + name);
+            String cookie = CookieManager.getInstance().getCookie(url);
+            if (cookie != null) r.addRequestHeader("Cookie", cookie);
+            if (ua != null) r.addRequestHeader("User-Agent", ua);
+            ((DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(r);
+            Toast.makeText(this, R.string.downloading, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private static String cleanName(String name, String mime) {
+        String n = (name == null ? "" : name).replaceAll("[\\\\/:*?\"<>|\\n\\r]", "_").trim();
+        if (n.isEmpty()) n = "KEDU-" + System.currentTimeMillis();
+        if (!n.contains(".")) {
+            String ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime);
+            if (ext != null) n = n + "." + ext;
+        }
+        return n;
+    }
+
+    private static File uniqueFile(File dir, String name) {
+        File f = new File(dir, name);
+        int dot = name.lastIndexOf('.');
+        String base = dot > 0 ? name.substring(0, dot) : name, ext = dot > 0 ? name.substring(dot) : "";
+        for (int i = 1; f.exists(); i++) f = new File(dir, base + " (" + i + ")" + ext);
+        return f;
+    }
+
+    /* ---------- links, back button, offline ---------- */
+    private static boolean isInside(Uri u) {
+        if (!"https".equals(u.getScheme()) || u.getHost() == null) return false;
+        String h = u.getHost();
+        for (String ok : INSIDE_HOSTS) if (h.equals(ok) || h.endsWith("." + ok)) return true;
+        return false;
+    }
+
+    private void openOutside(Uri u) {
+        try {
+            Intent i = "intent".equals(u.getScheme()) ? Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME) : new Intent(Intent.ACTION_VIEW, u);
+            i.addCategory(Intent.CATEGORY_BROWSABLE);
+            i.setComponent(null);
+            i.setSelector(null);
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void onBack() {
+        if (popupDialog != null) { closePopup(); return; }
+        if (offline.getVisibility() == View.VISIBLE) { finish(); return; }
+        if (web.canGoBack()) { web.goBack(); return; }
+        long now = System.currentTimeMillis();
+        if (now - lastBack < 2000) { finish(); return; }
+        lastBack = now;
+        Toast.makeText(this, R.string.press_back_again, Toast.LENGTH_SHORT).show();
+    }
+
+    private View buildOffline() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(28), dp(28), dp(28), dp(28));
+        box.setBackgroundColor(getColor(R.color.kedu_navy));
+        box.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        TextView t = new TextView(this);
+        t.setText(R.string.offline_title);
+        t.setTextColor(getColor(R.color.kedu_gold));
+        t.setTextSize(22);
+        t.setGravity(Gravity.CENTER);
+        TextView b = new TextView(this);
+        b.setText(R.string.offline_body);
+        b.setTextColor(getColor(R.color.kedu_text));
+        b.setTextSize(16);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(0, dp(12), 0, dp(20));
+        Button r = new Button(this);
+        r.setText(R.string.retry);
+        r.setOnClickListener(v -> loadApp());
+        box.addView(t);
+        box.addView(b);
+        box.addView(r);
+        box.setVisibility(View.GONE);
+        return box;
+    }
+
+    private void showOffline(boolean on) {
+        offline.setVisibility(on ? View.VISIBLE : View.GONE);
+        web.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+    }
+
+    private boolean isOnline() {
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        if (cm == null) return true;
+        NetworkCapabilities c = cm.getNetworkCapabilities(cm.getActiveNetwork());
+        return c != null && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+
+    private String readAsset(String name) {
+        try (InputStream in = getAssets().open(name)) {
+            byte[] b = new byte[in.available()];
+            int n = in.read(b);
+            return new String(b, 0, Math.max(n, 0), StandardCharsets.UTF_8);
+        } catch (Exception e) { return ""; }
+    }
+
+    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
+    @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onDestroy() { closePopup(); if (web != null) web.destroy(); super.onDestroy(); }
+}

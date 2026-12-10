@@ -4,7 +4,7 @@
 const I = window.EDU_I18N, P = window.EDU_PRODUCTS || [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ico = (n, c = 'ico') => `<svg class="${c}" aria-hidden="true"><use href="icons/sprite.svg#i-${n}"/></svg>`;
-const safeUrl = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } };
+const safeUrl = u => { try { const x = new URL(u, location.href); return x.protocol === 'https:' || x.origin === location.origin ? x.href : ''; } catch (e) { return ''; } };
 let lang = 'en';
 try { lang = localStorage.getItem('edu-lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
 const t = k => (I[lang] && I[lang][k]) ?? I.en[k] ?? '';

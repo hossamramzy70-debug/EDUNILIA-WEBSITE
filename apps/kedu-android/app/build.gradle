@@ -11,8 +11,8 @@ android {
         applicationId 'com.edunilia.kedu'
         minSdk 24
         targetSdk 34
-        versionCode 50
-        versionName '50.0'
+        versionCode 51
+        versionName '50.1'
         buildConfigField 'String', 'APP_URL', "\"${APP_URL}\""
     }
     buildFeatures { buildConfig true }

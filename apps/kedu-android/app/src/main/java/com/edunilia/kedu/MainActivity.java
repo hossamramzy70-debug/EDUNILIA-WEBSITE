@@ -139,13 +139,12 @@ public class MainActivity extends AppCompatActivity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setSupportMultipleWindows(true);
-        s.setUserAgentString(s.getUserAgentString() + " KEDUApp/" + BuildConfig.VERSION_NAME);
         w.setBackgroundColor(getColor(R.color.kedu_navy));
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(w, true);
 
+        // The bridge runs only in the KEDU page itself (served from googleusercontent.com), never in Google's own frames.
         Set<String> origins = new HashSet<>();
-        origins.add("https://script.google.com");
         origins.add("https://*.googleusercontent.com");
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             WebViewCompat.addWebMessageListener(w, "KeduNative", origins,

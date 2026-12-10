@@ -11,7 +11,22 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Build KEDU for Windows
+        working-directory: apps/kedu-windows
+        run: |
+          npm install --no-audit --no-fund
+          npm run dist
+      - uses: actions/upload-artifact@v4
+        with: { name: kedu-windows, path: apps/kedu-windows/dist/KEDU-V50-Setup.exe }
   build:
+    needs: windows
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -30,12 +45,15 @@ jobs:
           KEDU_KEY_ALIAS: ${{ secrets.KEDU_KEY_ALIAS }}
           KEDU_KEY_PASSWORD: ${{ secrets.KEDU_KEY_PASSWORD }}
         run: gradle -p apps/kedu-android assembleRelease --stacktrace
+      - uses: actions/download-artifact@v4
+        with: { name: kedu-windows, path: win }
       - name: Assemble site
         run: |
           mkdir _site
           cp -r index.html sector.html schools.html plans.html downloads.html brand.html .nojekyll themes components localization products logos branding icons _site/
           mkdir -p _site/downloads
           cp apps/kedu-android/app/build/outputs/apk/release/*.apk _site/downloads/KEDU-V50.apk
+          cp win/KEDU-V50-Setup.exe _site/downloads/KEDU-V50-Setup.exe
           ls -la _site/downloads
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

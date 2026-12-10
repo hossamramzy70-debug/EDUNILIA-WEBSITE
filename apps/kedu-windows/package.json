@@ -1,0 +1,18 @@
+{
+  "name": "kedu-school-os",
+  "productName": "KEDU",
+  "version": "50.0.0",
+  "description": "KEDU SCHOOL OS — EDUNILIA Technology",
+  "author": "EDUNILIA Technology",
+  "main": "main.js",
+  "scripts": { "dist": "electron-builder --win nsis --x64 --publish never" },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "com.edunilia.kedu",
+    "productName": "KEDU",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "offline.html", "package.json", "build/icon.png"],
+    "win": { "target": "nsis", "icon": "build/icon.png", "artifactName": "KEDU-V50-Setup.exe" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "KEDU", "language": "1025" }
+  }
+}

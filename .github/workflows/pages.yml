@@ -23,8 +23,16 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm run dist
+      # نسخة مدرسة فتحي داوود: نفس البرنامج الأونلاين، برابطها واسمها (school.json).
+      - name: Build Fathy Dawood for Windows
+        working-directory: apps/kedu-windows
+        shell: bash
+        run: |
+          node -e "require('fs').writeFileSync('school.json',JSON.stringify({url:'https://script.google.com/macros/s/AKfycbxn__bqd_OMJxjFayCZZNUtPsAlZDvzD4mvSzVUVnO7ECQaEM7roQYAxdilh5o80bY/exec',title:'KEDU - مدرسة فتحي داوود الخاصة'}))"
+          npx electron-builder --win nsis --x64 --publish never -c.productName=KEDU-FDAWOOD -c.appId=com.edunilia.kedu.fdawood -c.win.artifactName=KEDU-FDAWOOD-Setup.exe -c.nsis.shortcutName=KEDU-FDAWOOD
+          rm school.json
       - uses: actions/upload-artifact@v4
-        with: { name: kedu-windows, path: apps/kedu-windows/dist/KEDU-V50-Setup.exe }
+        with: { name: kedu-windows, path: "apps/kedu-windows/dist/*-Setup.exe" }
   build:
     needs: windows
     runs-on: ubuntu-latest
@@ -44,7 +52,11 @@ jobs:
           KEDU_KEYSTORE_PASSWORD: ${{ secrets.KEDU_KEYSTORE_PASSWORD }}
           KEDU_KEY_ALIAS: ${{ secrets.KEDU_KEY_ALIAS }}
           KEDU_KEY_PASSWORD: ${{ secrets.KEDU_KEY_PASSWORD }}
-        run: gradle -p apps/kedu-android assembleRelease --stacktrace
+        run: |
+          gradle -p apps/kedu-android assembleRelease --stacktrace
+          mkdir -p apk && cp apps/kedu-android/app/build/outputs/apk/release/*.apk apk/KEDU-V50.apk
+          gradle -p apps/kedu-android clean assembleRelease --stacktrace -PkeduAppUrl=https://script.google.com/macros/s/AKfycbxn__bqd_OMJxjFayCZZNUtPsAlZDvzD4mvSzVUVnO7ECQaEM7roQYAxdilh5o80bY/exec -PkeduSchoolCode=FDAWOOD "-PkeduAppName=فتحي داوود"
+          cp apps/kedu-android/app/build/outputs/apk/release/*.apk apk/KEDU-FDAWOOD.apk
       - uses: actions/download-artifact@v4
         with: { name: kedu-windows, path: win }
       - name: Assemble site
@@ -52,8 +64,13 @@ jobs:
           mkdir _site
           cp -r index.html sector.html schools.html plans.html downloads.html brand.html .nojekyll themes components localization products logos branding icons _site/
           mkdir -p _site/downloads
-          cp apps/kedu-android/app/build/outputs/apk/release/*.apk _site/downloads/KEDU-V50.apk
+          cp apk/KEDU-V50.apk _site/downloads/KEDU-V50.apk
           cp win/KEDU-V50-Setup.exe _site/downloads/KEDU-V50-Setup.exe
+          mkdir -p _site/s _site/downloads/fdawood
+          cp s/fdawood.html _site/s/fdawood.html
+          cp s/fdawood-logo.webp _site/s/fdawood-logo.webp
+          cp apk/KEDU-FDAWOOD.apk _site/downloads/fdawood/KEDU-FDAWOOD.apk
+          cp win/KEDU-FDAWOOD-Setup.exe _site/downloads/fdawood/KEDU-FDAWOOD-Setup.exe
           ls -la _site/downloads
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

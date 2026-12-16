@@ -1,19 +1,28 @@
 plugins { id 'com.android.application' }
 
-// رابط KEDU الرسمي — نفس رابط النشرة الحالية، لا يتغير.
-def APP_URL = "https://script.google.com/macros/s/AKfycbzEf1pow4c1F109Y1fI1pieYa5sN5JFNfG8bqhN-qS2dZJcUS55Y7al0HRiK9_1zd_gVA/exec"
+// رابط KEDU الرسمي (مجمع الخصوص) هو الافتراضي ومبيتغيرش.
+// نسخة مدرسة تانية: gradle -PkeduAppUrl=<رابط /exec> -PkeduSchoolCode=<الكود> -PkeduAppName=<اسم التطبيق>
+def ORIGINAL_URL = "https://script.google.com/macros/s/AKfycbzEf1pow4c1F109Y1fI1pieYa5sN5JFNfG8bqhN-qS2dZJcUS55Y7al0HRiK9_1zd_gVA/exec"
+def APP_URL = (project.findProperty('keduAppUrl') ?: ORIGINAL_URL).toString().trim()
+def SCHOOL_CODE = (project.findProperty('keduSchoolCode') ?: '').toString().trim().toLowerCase().replace('-', '_')
+def APP_NAME = (project.findProperty('keduAppName') ?: 'KEDU').toString().trim()
+if (!(APP_URL ==~ /https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/)) throw new GradleException("keduAppUrl لازم يكون رابط /exec بتاع Apps Script")
+if (!(SCHOOL_CODE ==~ /([a-z][a-z0-9_]{1,19})?/)) throw new GradleException("keduSchoolCode حروف وأرقام بس")
+if (APP_URL != ORIGINAL_URL && !SCHOOL_CODE) throw new GradleException("مدرسة غير الأصلية محتاجة keduSchoolCode")
+if (APP_NAME.isEmpty() || APP_NAME.length() > 30 || APP_NAME =~ /[<>&"'\\]/) throw new GradleException("keduAppName مش مقبول")
 def ks = System.getenv("KEDU_KEYSTORE_PATH")
 
 android {
     namespace 'com.edunilia.kedu'
     compileSdk 34
     defaultConfig {
-        applicationId 'com.edunilia.kedu'
+        applicationId SCHOOL_CODE ? 'com.edunilia.kedu.' + SCHOOL_CODE : 'com.edunilia.kedu'
         minSdk 24
         targetSdk 34
         versionCode 51
         versionName '50.1'
         buildConfigField 'String', 'APP_URL', "\"${APP_URL}\""
+        resValue 'string', 'app_name', APP_NAME
     }
     buildFeatures { buildConfig true }
     signingConfigs {

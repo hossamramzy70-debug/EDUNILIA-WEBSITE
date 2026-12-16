@@ -3,7 +3,15 @@
 const { app, BrowserWindow, shell, Menu, session } = require('electron');
 const path = require('path');
 
-const APP_URL = 'https://script.google.com/macros/s/AKfycbzEf1pow4c1F109Y1fI1pieYa5sN5JFNfG8bqhN-qS2dZJcUS55Y7al0HRiK9_1zd_gVA/exec';
+// رابط مجمع الخصوص هو الافتراضي. نسخة مدرسة تانية: ملف school.json جنب البرنامج فيه رابط /exec بتاع المدرسة.
+const SCHOOL = (() => {
+  try {
+    const s = JSON.parse(require('fs').readFileSync(path.join(__dirname, 'school.json'), 'utf8'));
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(s.url || ''))) throw Error('رابط المدرسة في school.json مش صحيح.');
+    return { url: s.url, title: String(s.title || 'KEDU').slice(0, 60) };
+  } catch (e) { if (e.code === 'ENOENT') return { url: 'https://script.google.com/macros/s/AKfycbzEf1pow4c1F109Y1fI1pieYa5sN5JFNfG8bqhN-qS2dZJcUS55Y7al0HRiK9_1zd_gVA/exec', title: 'KEDU' }; throw e; }
+})();
+const APP_URL = SCHOOL.url;
 const INSIDE = ['script.google.com', 'googleusercontent.com', 'accounts.google.com', 'www.google.com'];
 const inside = u => { try { const x = new URL(u); return x.protocol === 'https:' && INSIDE.some(h => x.hostname === h || x.hostname.endsWith('.' + h)); } catch (e) { return false; } };
 
@@ -18,7 +26,7 @@ function create() {
   const ua = session.defaultSession.getUserAgent().replace(/\s(Electron|kedu-school-os|KEDU)\/\S+/g, '');
   session.defaultSession.setUserAgent(ua);
   win = new BrowserWindow({
-    width: 1366, height: 860, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E1E3A', title: 'KEDU',
+    width: 1366, height: 860, minWidth: 900, minHeight: 600, show: false, backgroundColor: '#0E1E3A', title: SCHOOL.title,
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false }
   });

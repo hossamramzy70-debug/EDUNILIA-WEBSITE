@@ -11,7 +11,7 @@
     "appId": "com.edunilia.kedu",
     "productName": "KEDU",
     "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "offline.html", "package.json", "build/icon.png"],
+    "files": ["main.js", "offline.html", "package.json", "build/icon.png", "school.json"],
     "win": { "target": "nsis", "icon": "build/icon.png", "artifactName": "KEDU-V50-Setup.exe" },
     "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "KEDU", "language": "1025" }
   }

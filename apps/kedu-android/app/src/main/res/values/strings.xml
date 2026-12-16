@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">KEDU</string>
     <string name="offline_title">مفيش اتصال بالإنترنت</string>
     <string name="offline_body">KEDU محتاج إنترنت عشان يجيب بيانات المدرسة. اتأكد من الواي فاي أو باقة الموبايل وجرب تاني.</string>
     <string name="retry">حاول تاني</string>

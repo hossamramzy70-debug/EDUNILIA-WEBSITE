@@ -21,7 +21,7 @@ E.onRender(() => {
       <button class="btn line" type="button" data-demo data-p="${esc(kedu.name)}">${esc(t('watch_demo'))}</button></div></div>`;
   }
   $('cards').innerHTML = P.filter(p => p !== kedu).map(p => { const [cls, lab] = STATUS[p.status] || STATUS.soon;
-    return `<div class="pc reveal"><img src="logos/edunilia-mark.webp" alt=""><b>${esc(p.name)}</b><p>${esc(t(p.desc))}</p><span class="tag ${cls}">${esc(t(lab))}</span></div>`; }).join('');
+    return `<div class="pc reveal"><img src="logos/edunilia-mark.webp" alt="" width="540" height="382"><b>${esc(p.name)}</b><p>${esc(t(p.desc))}</p><span class="tag ${cls}">${esc(t(lab))}</span></div>`; }).join('');
   const L = E.lang;
   $('plat').innerHTML = C.downloads.map(d => { const url = d.status === 'live' && safeUrl(d.url), x = d[L] || d.en;
     return `<div class="pl reveal">${ico(d.icon)}<b>${esc(t('pf_' + d.platform))}</b><p>${esc(url ? (d.platform === 'pwa' ? x.guide : d.product + ' ' + d.version + (d.file ? ' • APK' : '')) : t('dl_build'))}</p>${url && d.platform === 'web' ? `<a class="btn gold" href="${esc(url)}" target="_blank" rel="noopener">${esc(t('open_app'))}</a>` : ''}${url && d.file ? `<a class="btn gold" href="${esc(url)}" download>${esc(t('dl_apk'))}</a>` : ''}${!url ? `<span class="tag t-soon">${esc(t('soon'))}</span>` : ''}</div>`; }).join('')

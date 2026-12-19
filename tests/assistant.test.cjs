@@ -126,6 +126,31 @@ async function ask(P, q) { const n = P.d.querySelectorAll('.ae-m').length; await
     check(!P4.d.querySelector('.ae-log a[href^="javascript"]'), 'unsafe channel link refused');
   }
 
+
+  /* حالات من مراجعة الجودة المستقلة */
+  {
+    const P = page('index.html', 'ar'); await sleep(20); const { d } = P; d.getElementById('aeOpen').click();
+    for (const q of ['الموقع هيتكلف قد ايه', 'هل البرنامج مجاني؟', 'التكلفة كام', 'ممكن عرض سعر']) { const m = await ask(P, q);
+      check(/مقدرش أقول أسعار/.test(m.map(x => x.textContent).join(' ')), `price phrasing: ${q}`); }
+    let m = await ask(P, 'كام مدرسة بتستخدم KEDU؟');
+    check(!/مقدرش أقول أسعار/.test(m.map(x => x.textContent).join(' ')), 'bare «كام» is not treated as a price question');
+    m = await ask(P, 'بكام وهيخلص امتى؟'); const tx = m.map(x => x.textContent).join(' ');
+    check(/مقدرش أقول أسعار/.test(tx) && /مقدرش أحدد مواعيد/.test(tx), 'price + date in one question -> both refused');
+    m = await ask(P, 'رقمي ٠١٠١٢٣٤٥٦٧٨ كلموني');
+    check(!m[0].textContent.includes('٠١٠١٢٣٤٥٦٧٨') && /أخفيت الأرقام/.test(lastBot(d)), 'Arabic-Indic phone number masked');
+    m = await ask(P, 'رقم جلوس ابني 123456');
+    check(!m[0].textContent.includes('123456'), '6-digit seat number masked');
+    m = await ask(P, 'ابني في المدرسة عايز اشوف غيابه');
+    check(/إدارة مدرستك/.test(lastBot(d)), 'parent asking about own child -> sent to their school');
+    m = await ask(P, 'ازاي ادخل على KEDU؟');
+    check(/إدارة مدرستك/.test(lastBot(d)), 'KEDU login question -> sent to their school');
+    m = await ask(P, 'نسيت كلمة السر بتاعة KEDU');
+    check(!/أخفيت الأرقام/.test(m.map(x => x.textContent).join(' ')) && /إدارة مدرستك/.test(lastBot(d)), 'forgot password: warned without claiming numbers were hidden, sent to school');
+    const css = fs.readFileSync(path.join(ROOT, 'themes/assistant.css'), 'utf8');
+    check(!/font:[^;]*inherit/.test(css), 'CSS: no invalid font shorthand with inherit');
+    check(/\.ae-form input\{[^}]*font-size:16px/.test(css), 'CSS: chat input is 16px (no iPhone zoom)');
+  }
+
   /* كل الصفحات فيها المساعد */
   for (const f of ['schools.html', 'sector.html', 'plans.html', 'downloads.html', 'brand.html']) {
     const P = page(f, 'en'); await sleep(20);

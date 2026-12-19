@@ -26,8 +26,11 @@ function bestEntry(text) {
   for (const e of F.entries) { const s = hits(text, [...e.kw.ar, ...e.kw.en]); if (s > score) { best = e; score = s; } }
   return best;
 }
-const SENSITIVE = /(\d[\d\s-]{5,}\d)|([^\s@]+@[^\s@]+\.[^\s@]+)/;
-const mask = s => s.replace(/\d[\d\s-]{5,}\d/g, m => m.replace(/\d/g, '•')).replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '•••@•••');
+/* أرقام من 6 خانات فأكثر (إنجليزي أو عربي أو فارسي) أو بريد: تُخفى من فقاعة الزائر */
+const D = '[0-9\u0660-\u0669\u06F0-\u06F9]';
+const NUM = new RegExp(D + '[' + D.slice(1, -1) + '\\s\\-]{4,}' + D, 'g'), MAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/g;
+const hasPII = s => { NUM.lastIndex = 0; MAIL.lastIndex = 0; return NUM.test(s) || MAIL.test(s); };
+const mask = s => s.replace(NUM, m => m.replace(new RegExp(D, 'g'), '•')).replace(MAIL, '•••@•••');
 const SAFE_PAGE = /^(index|schools|sector|plans|downloads)\.html(#[a-z0-9-]+)?$/;
 
 /* ---------- قناة التحويل لموظف ---------- */
@@ -91,23 +94,28 @@ function answerEntry(e) { const L = e[lang()]; bubble('bot', L.a, linkRow(L.link
 
 let busy = false;
 async function ask(raw, chip) {
-  if (busy) return; const q = String(raw || '').trim().slice(0, 300); if (!q && !chip) return; busy = true;
+  if (busy) return false; const q = String(raw || '').trim().slice(0, 300); if (!q && !chip) return false; busy = true; $('aeGo').disabled = true;
   try {
     if (chip) { bubble('me', q);
       if (chip === '@demo') { bubble('bot', R().demo, demoBtn()); await channelLine(); }
       else if (chip === '@human') await channelLine();
       else answerEntry(F.entries.find(e => e.id === chip));
       return; }
-    const t = norm(q);
-    if (SENSITIVE.test(q) || intent(t, 'sensitive')) { bubble('me', mask(q)); bubble('bot', R().sensitive); return; }
+    const t = norm(q), pii = hasPII(q);
+    if (pii || intent(t, 'sensitive')) { bubble('me', mask(q)); bubble('bot', pii ? R().sensitive : R().secret);
+      if (intent(t, 'login')) bubble('bot', F.entries.find(e => e.id === 'my_school')[lang()].a); return; }
     bubble('me', q);
     if (intent(t, 'human')) { await channelLine(); return; }
-    if (intent(t, 'time')) { bubble('bot', R().time); return; }
-    if (intent(t, 'price')) { bubble('bot', R().price, linkRow([['plans.html', E.t('nav_plans')]])); await channelLine(); return; }
+    const isTime = intent(t, 'time'), isPrice = intent(t, 'price');
+    if (isTime) bubble('bot', R().time);
+    if (isPrice) { bubble('bot', R().price, linkRow([['plans.html', E.t('nav_plans')]])); await channelLine(); }
+    if (isTime || isPrice) return;
+    if (intent(t, 'login')) { answerEntry(F.entries.find(e => e.id === 'my_school')); return; }
     if (intent(t, 'demo')) { bubble('bot', R().demo, demoBtn()); await channelLine(); return; }
     const e = bestEntry(t);
     if (e) answerEntry(e); else { bubble('bot', R().unknown); await channelLine(); }
-  } finally { busy = false; }
+  } finally { busy = false; $('aeGo').disabled = false; }
+  return true;
 }
 
 function chips() {
@@ -122,12 +130,14 @@ function labels() {
   panel.dir = document.documentElement.dir || 'ltr'; chips();
   if (!log.querySelector('.ae-me')) { log.textContent = ''; bubble('bot', R().greet); }
 }
-function open() { panel.hidden = false; openB.setAttribute('aria-expanded', 'true'); document.getElementById('askEdu').classList.add('on'); input.focus(); }
+/* على الهاتف لا نفتح الكيبورد تلقائيًا حتى لا يغطي نصف الشاشة؛ التركيز على المحادثة نفسها */
+function open() { panel.hidden = false; openB.setAttribute('aria-expanded', 'true'); document.getElementById('askEdu').classList.add('on');
+  if (matchMedia('(pointer:fine)').matches) input.focus(); else { panel.tabIndex = -1; panel.focus(); } }
 function close(focus = true) { panel.hidden = true; openB.setAttribute('aria-expanded', 'false'); document.getElementById('askEdu').classList.remove('on'); if (focus) openB.focus(); }
 openB.addEventListener('click', () => (panel.hidden ? open() : close()));
 $('aeX').addEventListener('click', () => close());
 panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-$('aeF').addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+$('aeF').addEventListener('submit', async e => { e.preventDefault(); if (busy) return; const v = input.value; input.value = ''; if (!(await ask(v))) input.value = v; });
 
 E.onRender(labels); labels();
 window.EDU.assistant = { ask, open, close, norm }; /* للاختبار */

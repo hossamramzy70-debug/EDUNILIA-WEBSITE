@@ -22,8 +22,14 @@ window.EDU_ASSISTANT_FAQ = {
       en: { a: 'We build secure web platforms that run in the browser and can install on phones as apps, with per-user permissions and backups — and custom software shaped around how your institution works: workflow mapping, custom forms and reports, connecting existing sheets and systems, and ongoing support.',
             links: [['sector.html#cloud', 'Cloud & digital platforms'], ['sector.html#software', 'Software development']] } },
 
+    { id: 'my_school',
+      kw: { ar: ['حساب ابني', 'حساب بنتي', 'ابني', 'بنتي', 'ولادي', 'غياب ابني', 'غيابه', 'درجاته', 'رقم جلوس', 'نتيجه', 'باسوورد المدرسه', 'مدرستي', 'المدرسه بتاعتي', 'مش عارف ادخل', 'نسيت'],
+            en: ['my child', 'my son', 'my daughter', 'my kid', 'my school', 'result', 'cannot log in', "can't log in", 'forgot'] },
+      ar: { a: 'المساعد ده للرد على أسئلة خدمات الشركة بس، ومبيوصلش لأي بيانات طلاب أو حسابات. لأي حاجة تخص حساب ابنك أو مدرستك، كلّم إدارة مدرستك مباشرة.' },
+      en: { a: 'This assistant only answers questions about the company’s services and has no access to any student data or accounts. For anything about your child’s account or your school, please contact your school administration directly.' } },
+
     { id: 'schools',
-      kw: { ar: ['مدرسه', 'مدارس', 'تعليم', 'تعليمي', 'طلاب', 'شئون الطلاب', 'شؤون الطلاب', 'غياب', 'حضور', 'درجات', 'كنترول', 'ولي الامر', 'اداره تعليميه', 'kedu', 'كيدو'],
+      kw: { ar: ['مدرسه', 'مدارس', 'تعليم', 'تعليمي', 'طلاب', 'شئون الطلاب', 'شؤون الطلاب', 'نظام غياب', 'حضور وغياب', 'درجات', 'كنترول', 'ولي الامر', 'اداره تعليميه', 'kedu', 'كيدو'],
             en: ['school', 'schools', 'education', 'edtech', 'students', 'attendance', 'grades', 'parent portal', 'kedu'] },
       ar: { a: 'للمدارس عندنا KEDU SCHOOL OS، متاح دلوقتي (V50): شؤون الطلاب والقيد، والحضور والغياب والسلوك، والتقييمات والدرجات، والتقارير، وبوابة أولياء الأمور، والإعلانات الذكية، والمصروفات، والتقديم أونلاين. مناسب للمدارس الحكومية والخاصة واللغات والتعليم الفني والإدارات التعليمية.',
             links: [['schools.html', 'حلول المدارس']] },
@@ -45,12 +51,6 @@ window.EDU_ASSISTANT_FAQ = {
             links: [['downloads.html', 'مركز التحميل']] },
       en: { a: 'KEDU SCHOOL OS is available on the web, as an installable app, on Windows and on Android. iPhone and iPad versions are coming. You sign in with the account your school gives you.',
             links: [['downloads.html', 'Download Center']] } },
-
-    { id: 'my_school',
-      kw: { ar: ['حساب ابني', 'ابني', 'بنتي', 'نتيجه', 'باسوورد المدرسه', 'مدرستي', 'المدرسه بتاعتي', 'مش عارف ادخل', 'نسيت'],
-            en: ['my child', 'my son', 'my daughter', 'my school', 'result', 'cannot log in', "can't log in", 'forgot'] },
-      ar: { a: 'المساعد ده للرد على أسئلة خدمات الشركة بس، ومبيوصلش لأي بيانات طلاب أو حسابات. لأي حاجة تخص حساب ابنك أو مدرستك، كلّم إدارة مدرستك مباشرة.' },
-      en: { a: 'This assistant only answers questions about the company’s services and has no access to any student data or accounts. For anything about your child’s account or your school, please contact your school administration directly.' } },
 
     { id: 'bot',
       kw: { ar: ['انت مين', 'انت روبوت', 'انت بني ادم', 'بوت', 'روبوت', 'ذكاء اصطناعي انت'],
@@ -90,6 +90,7 @@ window.EDU_ASSISTANT_FAQ = {
       demo_btn: 'افتح نموذج طلب العرض',
       unknown: 'مش لاقي إجابة معتمدة للسؤال ده. أقدر أجاوبك عن: خدماتنا، تصميم المواقع والتطبيقات، حلول المدارس، حلول الشركات، وإزاي تطلب عرض توضيحي.',
       sensitive: 'من فضلك متكتبش بيانات شخصية أو أرقام قومية أو كلمات سر هنا. المساعد مبيحفظش ولا بيبعت أي حاجة، وأخفيت الأرقام من رسالتك.',
+      secret: 'من فضلك متكتبش كلمات سر أو أرقام قومية هنا. المساعد مبيحفظش ولا بيبعت أي حاجة.',
       ch_none: 'التحويل لموظف مش متاح دلوقتي، لأن قناة التواصل الرسمية لسه ما اتعتمدتش.',
       ch_down: 'قناة التواصل مش شغالة دلوقتي، فالتحويل لموظف مش متاح. جرّب تاني بعدين.',
       ch_link: 'تقدر تكلّمنا من قناة التواصل المعتمدة. الرابط بيفتح برّه الموقع، وانت اللي بتبعت الرسالة بنفسك.',
@@ -105,6 +106,7 @@ window.EDU_ASSISTANT_FAQ = {
       demo_btn: 'Open the demo request form',
       unknown: 'I don’t have an approved answer for that. I can help with: our services, website and app design, school solutions, business solutions, and how to request a demo.',
       sensitive: 'Please don’t type personal data, ID numbers or passwords here. This assistant doesn’t store or send anything, and I’ve hidden the numbers from your message.',
+      secret: 'Please don’t type passwords or ID numbers here. This assistant doesn’t store or send anything.',
       ch_none: 'Talking to a person isn’t available right now, because an official contact channel hasn’t been approved yet.',
       ch_down: 'The contact channel isn’t working right now, so talking to a person isn’t available. Please try again later.',
       ch_link: 'You can reach us through our approved contact channel. The link opens outside this site, and you send the message yourself.',
@@ -128,8 +130,9 @@ window.EDU_ASSISTANT_FAQ = {
   intents: {
     sensitive: { ar: ['كلمه السر', 'كلمه المرور', 'باسورد', 'باسوورد', 'الرقم القومي', 'رقم قومي'], en: ['password', 'national id', 'passcode'] },
     time: { ar: ['كام يوم', 'كام شهر', 'كام اسبوع', 'مده', 'امتي', 'ميعاد', 'موعد', 'تسليم', 'هتخلصوا', 'وقت التنفيذ'], en: ['how long', 'when', 'timeline', 'deadline', 'delivery date', 'how many days', 'weeks'] },
-    price: { ar: ['سعر', 'اسعار', 'الاسعار', 'السعر', 'بكام', 'كام', 'تكلفه', 'التكلفه', 'تكاليف', 'فلوس', 'عرض سعر', 'بكم', 'ثمن', 'خصم', 'جنيه', 'دولار', 'الاشتراك بكام'], en: ['price', 'prices', 'pricing', 'cost', 'how much', 'quote', 'fee', 'fees', 'discount', 'cheap', 'budget'] },
+    price: { ar: ['سعر', 'اسعار', 'الاسعار', 'السعر', 'بكام', 'كام سعر', 'سعره كام', 'تكلفه', 'يتكلف', 'هيتكلف', 'تتكلف', 'هتتكلف', 'تكلفته', 'مجاني', 'مجانا', 'ببلاش', 'الاشتراك كام', 'تمنه', 'تمنها', 'الباقه', 'التكلفه', 'تكاليف', 'فلوس', 'عرض سعر', 'بكم', 'ثمن', 'خصم', 'جنيه', 'دولار', 'الاشتراك بكام'], en: ['price', 'prices', 'pricing', 'cost', 'costs', 'how much', 'quote', 'fee', 'fees', 'discount', 'cheap', 'budget', 'free', 'subscription fee'] },
     human: { ar: ['موظف', 'بني ادم', 'انسان', 'اكلم حد', 'عايز اكلم', 'تواصل', 'رقمكم', 'رقم تليفون', 'واتساب', 'واتس', 'تليفون', 'ايميل', 'خدمه العملاء', 'مسئول', 'مسؤول'], en: ['human', 'person', 'agent', 'representative', 'contact', 'call', 'whatsapp', 'email', 'phone', 'talk to someone', 'support team'] },
+    login: { ar: ['ادخل', 'دخول', 'اسجل دخول', 'تسجيل الدخول', 'نسيت'], en: ['log in', 'login', 'log into', 'sign in', 'forgot'] },
     demo: { ar: ['ديمو', 'عرض توضيحي', 'عرض تجريبي', 'عرضا تجريبيا', 'تجربه', 'اجرب', 'نجرب'], en: ['demo', 'trial', 'walkthrough', 'presentation', 'try it'] }
   }
 };

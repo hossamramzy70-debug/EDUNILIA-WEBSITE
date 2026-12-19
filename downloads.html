@@ -61,5 +61,7 @@ $('q').addEventListener('input', list);
 $('flt').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (!b) return; pf = b.dataset.pf; for (const x of $('flt').children) x.setAttribute('aria-pressed', x === b); list(); });
 }
 </script>
+<script src="components/assistant-faq.js"></script>
+<script src="components/assistant.js"></script>
 </body>
 </html>

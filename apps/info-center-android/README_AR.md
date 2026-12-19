@@ -23,7 +23,7 @@
 
 ## البناء
 - فرع التجربة: `.github/workflows/info-center-android.yml` بيبني APK كـ Artifact بس (من غير نشر).
-- من غير مفتاح توقيع ثابت بيتوقّع بمفتاح تجربة، ودي للتجربة بس. قبل التوزيع اعمل مفتاح ثابت وحطه في أسرار المستودع
+- النسخة الرسمية بتتبني في المستودع الخاص `khosous-digital-management` (فرع `build/android-test-apk`) وبتتوقّع بالمفتاح الثابت لما الأسرار الأربعة تبقى موجودة هناك. من غيرها بتتوقّع بمفتاح تجربة، ودي للتجربة بس. أسماء الأسرار
   (`INFOCENTER_KEYSTORE_BASE64`, `INFOCENTER_KEYSTORE_PASSWORD`, `INFOCENTER_KEY_ALIAS`, `INFOCENTER_KEY_PASSWORD`) عشان التحديثات تتركّب فوق النسخة القديمة.
 - اسم الحزمة `com.edunilia.infocenter`.
 

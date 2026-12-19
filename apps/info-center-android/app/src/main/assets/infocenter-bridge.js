@@ -7,14 +7,19 @@
   window.__infoCenterAndroidApp = true;
   if (!window.__infoCenterHideInstall) {
     window.__infoCenterHideInstall = true;
-    var hide = function () {
+    /* App-only look: the site's «تثبيت التطبيق» button is hidden (the app is already installed), and the home
+       tiles, stats and top buttons get a raised 3D look. The browser version of the site is not touched. */
+    var CSS = 'html.ic-app .install-app-btn,html.ic-app #installHelpDialog{display:none!important}html.ic-app .mobile-grid>button{background:linear-gradient(180deg,#ffffff 0%,#eef6fc 100%)!important;border:1px solid #ffffff!important;box-shadow:0 1px 0 #dbe8f3,0 2px 0 #d0e0ee,0 3px 0 #c5d7e8,0 4px 0 #bacfe2,0 5px 0 #afc6dc,0 6px 0 #a4bed6,0 16px 24px rgba(0,30,70,.38),inset 0 2px 0 #ffffff!important;transform:perspective(700px) rotateX(5deg)!important;transform-origin:50% 100%;transition:transform .15s ease,box-shadow .15s ease!important}html.ic-app .mobile-grid>button:active{transform:perspective(700px) rotateX(0deg) translateY(5px)!important;box-shadow:0 1px 0 #c5d7e8,0 2px 0 #afc6dc,0 6px 10px rgba(0,30,70,.3),inset 0 2px 0 #ffffff!important}html.ic-app .mobile-grid>button>span{text-shadow:0 1px 0 #fff,0 2px 3px rgba(7,52,111,.25)}html.ic-app .mobile-stats>div{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08))!important;box-shadow:0 4px 0 rgba(4,40,90,.35),0 12px 20px rgba(0,25,60,.35),inset 0 1px 0 rgba(255,255,255,.5)!important;transform:perspective(700px) rotateX(6deg)!important;transform-origin:50% 100%}html.ic-app .mobile-stats strong{text-shadow:0 2px 0 rgba(4,40,90,.45),0 4px 10px rgba(0,0,0,.25)}html.ic-app .account-bar button{box-shadow:0 3px 0 rgba(0,0,0,.28),0 6px 12px rgba(0,30,70,.25),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:transform .12s ease,box-shadow .12s ease}html.ic-app .account-bar button:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,.28),0 2px 5px rgba(0,30,70,.25)!important}@media (prefers-reduced-motion:no-preference){html.ic-app .mobile-grid>button,html.ic-app .mobile-stats>div{animation:icIn3d .7s cubic-bezier(.2,.8,.2,1) backwards!important}html.ic-app .mobile-grid>button:nth-child(2),html.ic-app .mobile-stats>div:nth-child(2){animation-delay:.07s!important}html.ic-app .mobile-grid>button:nth-child(3),html.ic-app .mobile-stats>div:nth-child(3){animation-delay:.14s!important}html.ic-app .mobile-grid>button:nth-child(4){animation-delay:.21s!important}html.ic-app .mobile-grid>button:nth-child(n+5){animation-delay:.28s!important}@keyframes icIn3d{from{opacity:0;transform:perspective(700px) rotateX(-35deg) translateY(30px)}to{opacity:1;transform:perspective(700px) rotateX(5deg)}}}';
+    var mark = function () { if (document.documentElement) document.documentElement.classList.add('ic-app'); };
+    var add = function (id) {
+      if (document.getElementById(id)) return;
       var st = document.createElement('style');
-      /* Plus a light 3D touch for the app only: home tiles come in with depth and press down like real buttons.
-         Off when the phone asks for reduced motion. */
-      st.textContent = '.install-app-btn,#installHelpDialog{display:none!important}@media (prefers-reduced-motion:no-preference){.mobile-grid>button,.mobile-stats>div{transform:perspective(800px) translateZ(0);transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 7px 0 -1px rgba(7,52,111,.22),0 16px 26px rgba(7,52,111,.26)!important;animation:icIn3d .65s cubic-bezier(.2,.8,.2,1) backwards}.mobile-grid>button:nth-child(2),.mobile-stats>div:nth-child(2){animation-delay:.06s}.mobile-grid>button:nth-child(3),.mobile-stats>div:nth-child(3){animation-delay:.12s}.mobile-grid>button:nth-child(4){animation-delay:.18s}.mobile-grid>button:nth-child(n+5){animation-delay:.24s}.mobile-grid>button:active{transform:perspective(800px) translateY(4px) rotateX(10deg) scale(.97);box-shadow:0 3px 0 -1px rgba(7,52,111,.22),0 8px 14px rgba(7,52,111,.22)!important}@keyframes icIn3d{from{opacity:0;transform:perspective(800px) rotateX(-28deg) translateY(22px)}to{opacity:1;transform:perspective(800px) translateZ(0)}}}';
+      st.id = id; st.textContent = CSS;
       (document.head || document.documentElement).appendChild(st);
     };
-    if (document.documentElement) hide(); else document.addEventListener('DOMContentLoaded', hide);
+    mark(); if (document.documentElement) add('ic-app-style-early');
+    /* add it again at the end of <head> once the page's own styles are in, so the app layer always wins */
+    document.addEventListener('DOMContentLoaded', function () { mark(); add('ic-app-style'); });
   }
   if (window.__infoCenterBridge || typeof InfoCenterNative === 'undefined') return;
   window.__infoCenterBridge = true;

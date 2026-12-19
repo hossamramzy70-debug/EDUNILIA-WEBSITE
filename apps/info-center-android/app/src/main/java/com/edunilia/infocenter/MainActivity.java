@@ -455,9 +455,16 @@ public class MainActivity extends AppCompatActivity {
         credits.setTextSize(12);
         credits.setGravity(Gravity.CENTER);
         credits.setPadding(dp(16), dp(48), dp(16), 0);
+        TextView ver = new TextView(this);
+        ver.setText(getString(R.string.app_version_label, BuildConfig.VERSION_NAME));
+        ver.setTextColor(0xCCFFFFFF);
+        ver.setTextSize(11);
+        ver.setGravity(Gravity.CENTER);
+        ver.setPadding(0, dp(6), 0, 0);
         box.addView(name);
         box.addView(sub);
         box.addView(credits);
+        box.addView(ver);
         return box;
     }
 

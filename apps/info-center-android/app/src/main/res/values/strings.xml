@@ -4,6 +4,7 @@
     <string name="offline_title">مفيش اتصال بالإنترنت</string>
     <string name="offline_body">مركز المعلومات محتاج إنترنت عشان يجيب البيانات من السيرفر. اتأكد من الواي فاي أو باقة الموبايل وجرب تاني.</string>
     <string name="intro_sub">إدارة الخصوص التعليمية</string>
+    <string name="app_version_label">نسخة التطبيق %1$s</string>
     <string name="credits">إعداد: الأستاذ حسام رمزي — إدارة الخصوص التعليمية</string>
     <string name="retry">حاول تاني</string>
     <string name="close">إغلاق</string>

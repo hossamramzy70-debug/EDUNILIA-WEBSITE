@@ -59,7 +59,7 @@ document.body.insertAdjacentHTML('beforeend', `<div class="ae" id="askEdu">
   <p class="ae-draft" id="aeD" hidden></p>
   <div class="ae-log" id="aeLog" role="log" aria-live="polite"></div>
   <div class="ae-chips" id="aeChips"></div>
-  <form class="ae-form" id="aeF" autocomplete="off"><input id="aeIn" maxlength="300" enterkeyhint="send" aria-describedby="aeS"><button class="ae-send" type="submit" id="aeGo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></button></form>
+  <form class="ae-form" id="aeF" autocomplete="off"><input id="aeIn" dir="auto" maxlength="300" enterkeyhint="send" aria-describedby="aeS"><button class="ae-send" type="submit" id="aeGo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></button></form>
  </section></div>`);
 const $ = id => document.getElementById(id);
 const panel = $('aePanel'), log = $('aeLog'), input = $('aeIn'), openB = $('aeOpen');
@@ -67,7 +67,7 @@ const panel = $('aePanel'), log = $('aeLog'), input = $('aeIn'), openB = $('aeOp
 function bubble(who, text, extra) {
   const m = document.createElement('div'); m.className = 'ae-m ae-' + who;
   const sr = document.createElement('span'); sr.className = 'ae-sr'; sr.textContent = (who === 'me' ? U().you : U().bot) + ': ';
-  const p = document.createElement('p'); p.textContent = text; p.prepend(sr); m.append(p);
+  const p = document.createElement('p'); p.dir = 'auto'; p.textContent = text; p.prepend(sr); m.append(p); /* dir=auto: الإنجليزي والعربي يتعرضوا صح في أي اتجاه */
   if (extra) m.append(extra);
   log.append(m); log.scrollTop = log.scrollHeight; return m;
 }

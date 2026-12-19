@@ -82,6 +82,9 @@ public class MainActivity extends AppCompatActivity {
     /** If the hosting asks to sign in with ChatGPT first, that sign-in has to stay inside the app so the session comes back here. */
     private static final String[] SIGN_IN_HOSTS = {"chatgpt.com", "auth.openai.com", "openai.com"};
     private static final int LOCATION_REQUEST = 41;
+    private static final int NOTIFY_REQUEST = 42;
+    /** Which screen a tapped notification asked for (announcements / incoming / messages), opened once the page is ready. */
+    private String pendingOpen;
     private GeolocationPermissions.Callback geoCallback;
     private String geoOrigin;
 
@@ -129,6 +132,9 @@ public class MainActivity extends AppCompatActivity {
         root.addView(intro, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
         if (savedInstanceState == null) startIntro(); else intro.setVisibility(View.GONE);
+        pendingOpen = getIntent() == null ? null : getIntent().getStringExtra(InboxNotifier.EXTRA_OPEN);
+        // Phase 2: new announcements / incoming mail / messages show as phone notifications (checked every ~15 min).
+        InboxNotifier.schedule(this);
 
         setupWebView(web, false);
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
@@ -195,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             @Override public void onPageFinished(WebView view, String url) {
-                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); onPageReady(); }
+                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); onPageReady(); openPending(); }
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (!isPopup && req.isForMainFrame()) { showOffline(true); splashDone = true; onPageReady(); }
@@ -498,11 +504,47 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void hideIntro() {
+        askNotifyOnce();
         if (intro == null || intro.getVisibility() != View.VISIBLE) return;
         if (introSpin != null) introSpin.cancel();
         introLogo.animate().rotationY(0f).rotationX(0f).scaleX(1.35f).scaleY(1.35f).setDuration(380)
                 .setInterpolator(new DecelerateInterpolator()).start();
         intro.animate().alpha(0f).setDuration(420).withEndAction(() -> intro.setVisibility(View.GONE)).start();
+    }
+
+    /* ---------- notifications (phase 2) ---------- */
+    /** Android 13+ asks the user once whether the app may show notifications; if they say no, nothing is shown. */
+    private void askNotifyOnce() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return;
+        android.content.SharedPreferences p = getSharedPreferences("infocenter-notify", MODE_PRIVATE);
+        if (p.getBoolean("asked", false)) return;
+        p.edit().putBoolean("asked", true).apply();
+        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFY_REQUEST);
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String open = intent.getStringExtra(InboxNotifier.EXTRA_OPEN);
+        if (open != null) { pendingOpen = open; if (pageReady) openPending(); }
+    }
+
+    /** Opens the screen a notification pointed to by pressing the page's own button for it (after sign-in loads). */
+    private void openPending() {
+        String open = pendingOpen;
+        pendingOpen = null;
+        if (open == null || web == null) return;
+        String ids;
+        switch (open) {
+            case InboxNotifier.OPEN_ANNOUNCEMENTS: ids = "['mobileAnnouncementsBtn','announcementsBtn']"; break;
+            case InboxNotifier.OPEN_INCOMING: ids = "['mobileIncomingMailBtn','incomingMailBtn']"; break;
+            case InboxNotifier.OPEN_MESSAGES: ids = "['messageBellBtn']"; break;
+            default: return;
+        }
+        web.evaluateJavascript("(function(){var ids=" + ids + ",n=0,t=setInterval(function(){n++;for(var i=0;i<ids.length;i++){"
+                + "var b=document.getElementById(ids[i]);if(b&&b.offsetParent!==null){clearInterval(t);b.click();return;}}"
+                + "if(n>40)clearInterval(t);},500);})()", null);
     }
 
     private void showOffline(boolean on) {
@@ -537,7 +579,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
-    @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); }
+    @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); InboxNotifier.schedule(this); }
     @Override protected void onResume() { super.onResume(); web.onResume(); }
     @Override protected void onDestroy() { closePopup(); if (web != null) web.destroy(); super.onDestroy(); }
 }

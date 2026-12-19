@@ -21,6 +21,7 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="hd"><div class="w
  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-label="menu">${ico('menu', '')}</button>
  <nav class="nav" id="nav">${NAV.map(([h, k, p]) => `<a href="${h}" data-i18n="${k}"${p === page ? ' aria-current="page"' : ''}></a>`).join('')}
  <button class="lang" id="lang" type="button"></button><button class="btn gold" type="button" data-demo data-i18n="cta_start"></button></nav></div></header>`);
+document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main-content" data-i18n="skip"></a>`);
 
 document.body.insertAdjacentHTML('beforeend', `<footer class="ft" id="contact"><div class="wrap">
  <div>${brand}<p data-i18n="foot_d"></p><p data-i18n="foot_contact"></p></div>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_blue">#0B4F91</color>
+    <color name="ic_sky">#DFF3FF</color>
+    <color name="ic_gold">#D4AF37</color>
+    <color name="ic_text">#FFFFFF</color>
+    <color name="ic_icon_bg">#FFFFFF</color>
+</resources>

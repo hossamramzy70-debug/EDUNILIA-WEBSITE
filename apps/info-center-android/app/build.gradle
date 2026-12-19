@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' }
+
+// تطبيق مركز معلومات إدارة الخصوص التعليمية على أندرويد.
+// بيفتح رابط التطبيق الشغال نفسه (السيرفر والبيانات هناك)، ومش بيغيّر فيه أي حاجة.
+// الرابط ثابت؛ لو اتغيّر بعدين: gradle -PinfoCenterUrl=https://<host>/
+def ORIGINAL_URL = "https://khosous-school-information-center.vsanew6.chatgpt.site/"
+def APP_URL = (project.findProperty('infoCenterUrl') ?: ORIGINAL_URL).toString().trim()
+if (!(APP_URL ==~ /https:\/\/[a-z0-9.-]+\/?/)) throw new GradleException("infoCenterUrl لازم يكون https://<host>/ بس")
+def APP_HOST = new URI(APP_URL).host
+def ks = System.getenv("INFOCENTER_KEYSTORE_PATH")
+
+android {
+    namespace 'com.edunilia.infocenter'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.edunilia.infocenter'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '281.1'
+        buildConfigField 'String', 'APP_URL', "\"${APP_URL}\""
+        buildConfigField 'String', 'APP_HOST', "\"${APP_HOST}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            // مفتاح توقيع ثابت من أسرار GitHub لو موجود؛ غير كده بيتوقّع بمفتاح التجربة (للتجربة بس).
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("INFOCENTER_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("INFOCENTER_KEY_ALIAS")
+                keyPassword System.getenv("INFOCENTER_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    lint { abortOnError false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity:1.9.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'com.google.android.material:material:1.12.0'
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.InfoCenter" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/ic_sky</item>
+        <item name="android:statusBarColor">@color/ic_blue</item>
+        <item name="android:navigationBarColor">@color/ic_blue</item>
+        <item name="colorPrimary">@color/ic_blue</item>
+        <item name="colorAccent">@color/ic_gold</item>
+    </style>
+    <style name="Theme.InfoCenter.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_sky</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.InfoCenter</item>
+    </style>
+</resources>

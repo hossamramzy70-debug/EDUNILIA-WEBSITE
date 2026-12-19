@@ -1,0 +1,28 @@
+name: Info Center Android APK (test build)
+# بناء تجريبي بس: بيطلع APK كـ Artifact ومش بينشر حاجة على الموقع.
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'apps/info-center-android/**'
+      - '.github/workflows/info-center-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: '8.7' }
+      - name: Build Info Center APK
+        run: |
+          gradle -p apps/info-center-android assembleRelease --stacktrace
+          mkdir -p apk && cp apps/info-center-android/app/build/outputs/apk/release/*.apk apk/InfoCenter-Khosous-test.apk
+          ls -la apk
+      - uses: actions/upload-artifact@v4
+        with: { name: info-center-apk, path: apk/InfoCenter-Khosous-test.apk, retention-days: 14 }

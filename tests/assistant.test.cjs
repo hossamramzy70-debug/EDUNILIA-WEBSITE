@@ -168,6 +168,16 @@ async function ask(P, q) { const n = P.d.querySelectorAll('.ae-m').length; await
     check(inp.value === '' && /can’t share prices/.test(botTexts(d)), 'submitting the form answers and clears the input');
   }
 
+
+  /* من الفحص الحي: إنجليزي جوه الشات العربي، وجمع الكلمة بالإنجليزي */
+  {
+    const P = page('index.html', 'ar'); await sleep(20); const { d } = P; d.getElementById('aeOpen').click();
+    const m = await ask(P, 'Do you build websites?');
+    const b = m[0].querySelector('bdi');
+    check(!!b && b.textContent === 'Do you build websites?' && !b.querySelector('.ae-sr'), 'visitor text sits in its own bdi, apart from the hidden Arabic label');
+    check(/منصات ويب/.test(lastBot(d)), 'English plural «websites» matches the websites answer');
+  }
+
   /* كل الصفحات فيها المساعد */
   for (const f of ['schools.html', 'sector.html', 'plans.html', 'downloads.html', 'brand.html']) {
     const P = page(f, 'en'); await sleep(20);

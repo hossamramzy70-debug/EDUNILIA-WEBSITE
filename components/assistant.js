@@ -14,7 +14,7 @@ const norm = s => String(s || '').toLowerCase()
   .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x6F0))
   .replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
   .replace(/[^\p{L}\p{N}\s']/gu, ' ').replace(/\s+/g, ' ').trim();
-const toks = s => new Set(s.split(' ').flatMap(w => [w, w.replace(/^(وال|بال|فال|لل|ال|و|ب)(?=\p{L}{3})/u, '')]));
+const toks = s => new Set(s.split(' ').flatMap(w => [w, w.replace(/^(وال|بال|فال|لل|ال|و|ب)(?=\p{L}{3})/u, ''), w.replace(/^([a-z]{3,})s$/, '$1')])); /* websites → website */
 function hits(text, list) {
   const t = ' ' + text + ' ', tk = toks(text); let n = 0;
   for (const k0 of list || []) { const k = norm(k0); if (!k) continue; if (k.includes(' ') ? t.includes(' ' + k + ' ') || t.includes(k) : tk.has(k)) n += k.includes(' ') ? 2 : 1; }
@@ -67,7 +67,7 @@ const panel = $('aePanel'), log = $('aeLog'), input = $('aeIn'), openB = $('aeOp
 function bubble(who, text, extra) {
   const m = document.createElement('div'); m.className = 'ae-m ae-' + who;
   const sr = document.createElement('span'); sr.className = 'ae-sr'; sr.textContent = (who === 'me' ? U().you : U().bot) + ': ';
-  const p = document.createElement('p'); p.dir = 'auto'; p.textContent = text; p.prepend(sr); m.append(p); /* dir=auto: الإنجليزي والعربي يتعرضوا صح في أي اتجاه */
+  const p = document.createElement('p'), body = document.createElement('bdi'); body.textContent = text; p.append(sr, body); m.append(p); /* bdi: النص ياخد اتجاهه من نفسه، مش من كلمة «أنت:» المخفية */
   if (extra) m.append(extra);
   log.append(m); log.scrollTop = log.scrollHeight; return m;
 }

@@ -137,7 +137,7 @@ function close(focus = true) { panel.hidden = true; openB.setAttribute('aria-exp
 openB.addEventListener('click', () => (panel.hidden ? open() : close()));
 $('aeX').addEventListener('click', () => close());
 panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-$('aeF').addEventListener('submit', async e => { e.preventDefault(); if (busy) return; const v = input.value; input.value = ''; if (!(await ask(v))) input.value = v; });
+$('aeF').addEventListener('submit', async e => { e.preventDefault(); if (busy) return; const v = input.value; input.value = ''; if ((await ask(v)) === false) input.value = v; }); /* ask يرجّع false بس لو الرسالة فاضية أو فيه رد شغال */
 
 E.onRender(labels); labels();
 window.EDU.assistant = { ask, open, close, norm }; /* للاختبار */

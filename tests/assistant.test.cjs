@@ -159,6 +159,15 @@ async function ask(P, q) { const n = P.d.querySelectorAll('.ae-m').length; await
     check(/\.ae-form input\{[^}]*font-size:16px/.test(css), 'CSS: chat input is 16px (no iPhone zoom)');
   }
 
+
+  /* زر الإرسال: الحقل يتمسح بعد الإجابة */
+  {
+    const P = page('index.html', 'en'); await sleep(20); const { d, w } = P; d.getElementById('aeOpen').click();
+    const inp = d.getElementById('aeIn'); inp.value = 'How much does a website cost?';
+    d.getElementById('aeF').dispatchEvent(new w.Event('submit', { cancelable: true, bubbles: true })); await sleep(20);
+    check(inp.value === '' && /can’t share prices/.test(botTexts(d)), 'submitting the form answers and clears the input');
+  }
+
   /* كل الصفحات فيها المساعد */
   for (const f of ['schools.html', 'sector.html', 'plans.html', 'downloads.html', 'brand.html']) {
     const P = page(f, 'en'); await sleep(20);

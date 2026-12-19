@@ -9,7 +9,9 @@
     window.__infoCenterHideInstall = true;
     var hide = function () {
       var st = document.createElement('style');
-      st.textContent = '.install-app-btn,#installHelpDialog{display:none!important}';
+      /* Plus a light 3D touch for the app only: home tiles come in with depth and press down like real buttons.
+         Off when the phone asks for reduced motion. */
+      st.textContent = '.install-app-btn,#installHelpDialog{display:none!important}@media (prefers-reduced-motion:no-preference){.mobile-grid>button,.mobile-stats>div{transform:perspective(800px) translateZ(0);transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 7px 0 -1px rgba(7,52,111,.22),0 16px 26px rgba(7,52,111,.26)!important;animation:icIn3d .65s cubic-bezier(.2,.8,.2,1) backwards}.mobile-grid>button:nth-child(2),.mobile-stats>div:nth-child(2){animation-delay:.06s}.mobile-grid>button:nth-child(3),.mobile-stats>div:nth-child(3){animation-delay:.12s}.mobile-grid>button:nth-child(4){animation-delay:.18s}.mobile-grid>button:nth-child(n+5){animation-delay:.24s}.mobile-grid>button:active{transform:perspective(800px) translateY(4px) rotateX(10deg) scale(.97);box-shadow:0 3px 0 -1px rgba(7,52,111,.22),0 8px 14px rgba(7,52,111,.22)!important}@keyframes icIn3d{from{opacity:0;transform:perspective(800px) rotateX(-28deg) translateY(22px)}to{opacity:1;transform:perspective(800px) translateZ(0)}}}';
       (document.head || document.documentElement).appendChild(st);
     };
     if (document.documentElement) hide(); else document.addEventListener('DOMContentLoaded', hide);

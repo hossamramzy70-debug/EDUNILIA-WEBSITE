@@ -3,6 +3,7 @@
     <string name="app_name">مركز المعلومات</string>
     <string name="offline_title">مفيش اتصال بالإنترنت</string>
     <string name="offline_body">مركز المعلومات محتاج إنترنت عشان يجيب البيانات من السيرفر. اتأكد من الواي فاي أو باقة الموبايل وجرب تاني.</string>
+    <string name="intro_sub">إدارة الخصوص التعليمية</string>
     <string name="credits">إعداد: الأستاذ حسام رمزي — إدارة الخصوص التعليمية</string>
     <string name="retry">حاول تاني</string>
     <string name="close">إغلاق</string>

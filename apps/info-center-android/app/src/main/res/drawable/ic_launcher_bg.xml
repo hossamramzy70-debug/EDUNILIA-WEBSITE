@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- خلفية الأيقونة: تدرّج أزرق بيدي إحساس عمق (3D) ورا شعار HR -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="radial" android:gradientRadius="75%"
+        android:centerX="0.5" android:centerY="0.38"
+        android:startColor="#FFFFFF" android:centerColor="#DFF3FF" android:endColor="#7FB6E3" />
+</shape>

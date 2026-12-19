@@ -37,7 +37,13 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -87,6 +93,11 @@ public class MainActivity extends AppCompatActivity {
     private ValueCallback<Uri[]> fileCallback;
     private long lastBack;
     private boolean splashDone;
+    private View intro;
+    private ImageView introLogo;
+    private AnimatorSet introSpin;
+    private long introStart;
+    private boolean pageReady;
     private String bridgeJs = "";
 
     private final ActivityResultLauncher<Intent> filePicker = registerForActivityResult(
@@ -100,8 +111,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         SplashScreen splash = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
-        splash.setKeepOnScreenCondition(() -> !splashDone);
-        new Handler(Looper.getMainLooper()).postDelayed(() -> splashDone = true, 6000);
+        // The system splash goes away at once; the app's own 3D intro covers loading instead.
+        splash.setKeepOnScreenCondition(() -> false);
 
         bridgeJs = readAsset("infocenter-bridge.js");
         FrameLayout root = new FrameLayout(this);
@@ -114,7 +125,10 @@ public class MainActivity extends AppCompatActivity {
         root.addView(progress, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
         offline = buildOffline();
         root.addView(offline, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        intro = buildIntro();
+        root.addView(intro, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+        if (savedInstanceState == null) startIntro(); else intro.setVisibility(View.GONE);
 
         setupWebView(web, false);
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
@@ -126,7 +140,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadApp() {
-        if (!isOnline()) { showOffline(true); splashDone = true; return; }
+        if (!isOnline()) { showOffline(true); splashDone = true; onPageReady(); return; }
         showOffline(false);
         web.loadUrl(BuildConfig.APP_URL);
     }
@@ -181,10 +195,10 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             @Override public void onPageFinished(WebView view, String url) {
-                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); }
+                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); onPageReady(); }
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
-                if (!isPopup && req.isForMainFrame()) { showOffline(true); splashDone = true; }
+                if (!isPopup && req.isForMainFrame()) { showOffline(true); splashDone = true; onPageReady(); }
             }
         });
 
@@ -407,6 +421,81 @@ public class MainActivity extends AppCompatActivity {
         box.addView(c);
         box.setVisibility(View.GONE);
         return box;
+    }
+
+    /* ---------- 3D intro: the HR logo turns in 3D while the app loads ---------- */
+    private View buildIntro() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundResource(R.drawable.intro_bg);
+        box.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        box.setClickable(true);
+        introLogo = new ImageView(this);
+        introLogo.setImageResource(R.drawable.ic_logo_3d);
+        introLogo.setElevation(dp(18));
+        introLogo.setCameraDistance(dp(1200));
+        box.addView(introLogo, new LinearLayout.LayoutParams(dp(150), dp(150)));
+        TextView name = new TextView(this);
+        name.setText(R.string.app_name);
+        name.setTextColor(getColor(R.color.ic_blue));
+        name.setTextSize(26);
+        name.setTypeface(name.getTypeface(), android.graphics.Typeface.BOLD);
+        name.setGravity(Gravity.CENTER);
+        name.setPadding(0, dp(22), 0, dp(4));
+        name.setShadowLayer(dp(3), 0, dp(2), 0x550B4F91);
+        TextView sub = new TextView(this);
+        sub.setText(R.string.intro_sub);
+        sub.setTextColor(0xFF17324D);
+        sub.setTextSize(15);
+        sub.setGravity(Gravity.CENTER);
+        TextView credits = new TextView(this);
+        credits.setText(R.string.credits);
+        credits.setTextColor(0xFFFFFFFF);
+        credits.setTextSize(12);
+        credits.setGravity(Gravity.CENTER);
+        credits.setPadding(dp(16), dp(48), dp(16), 0);
+        box.addView(name);
+        box.addView(sub);
+        box.addView(credits);
+        return box;
+    }
+
+    private void startIntro() {
+        introStart = System.currentTimeMillis();
+        // Never let the intro hide the app for long, even if the page is slow.
+        new Handler(Looper.getMainLooper()).postDelayed(this::hideIntro, 10000);
+        boolean calm = android.provider.Settings.Global.getFloat(getContentResolver(), android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f;
+        if (calm) return; // the phone asked for no animations
+        introLogo.setScaleX(0.55f); introLogo.setScaleY(0.55f); introLogo.setAlpha(0f);
+        ObjectAnimator in = ObjectAnimator.ofFloat(introLogo, View.ALPHA, 0f, 1f).setDuration(350);
+        ObjectAnimator sx = ObjectAnimator.ofFloat(introLogo, View.SCALE_X, 0.55f, 1f).setDuration(700);
+        ObjectAnimator sy = ObjectAnimator.ofFloat(introLogo, View.SCALE_Y, 0.55f, 1f).setDuration(700);
+        sx.setInterpolator(new OvershootInterpolator(1.6f)); sy.setInterpolator(new OvershootInterpolator(1.6f));
+        ObjectAnimator turn = ObjectAnimator.ofFloat(introLogo, View.ROTATION_Y, 0f, 360f).setDuration(1600);
+        turn.setRepeatCount(ValueAnimator.INFINITE);
+        ObjectAnimator tilt = ObjectAnimator.ofFloat(introLogo, View.ROTATION_X, -12f, 12f).setDuration(800);
+        tilt.setRepeatCount(ValueAnimator.INFINITE); tilt.setRepeatMode(ValueAnimator.REVERSE);
+        ObjectAnimator lift = ObjectAnimator.ofFloat(introLogo, View.TRANSLATION_Z, 0f, dp(14)).setDuration(800);
+        lift.setRepeatCount(ValueAnimator.INFINITE); lift.setRepeatMode(ValueAnimator.REVERSE);
+        introSpin = new AnimatorSet();
+        introSpin.playTogether(in, sx, sy, turn, tilt, lift);
+        introSpin.start();
+    }
+
+    private void onPageReady() {
+        if (pageReady || intro == null || intro.getVisibility() != View.VISIBLE) { pageReady = true; return; }
+        pageReady = true;
+        long wait = Math.max(0, 1400 - (System.currentTimeMillis() - introStart));
+        new Handler(Looper.getMainLooper()).postDelayed(this::hideIntro, wait);
+    }
+
+    private void hideIntro() {
+        if (intro == null || intro.getVisibility() != View.VISIBLE) return;
+        if (introSpin != null) introSpin.cancel();
+        introLogo.animate().rotationY(0f).rotationX(0f).scaleX(1.35f).scaleY(1.35f).setDuration(380)
+                .setInterpolator(new DecelerateInterpolator()).start();
+        intro.animate().alpha(0f).setDuration(420).withEndAction(() -> intro.setVisibility(View.GONE)).start();
     }
 
     private void showOffline(boolean on) {

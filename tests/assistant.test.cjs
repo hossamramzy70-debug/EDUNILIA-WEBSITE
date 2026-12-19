@@ -47,7 +47,7 @@ async function ask(P, q) { const n = P.d.querySelectorAll('.ae-m').length; await
     const greet = lastBot(d);
     check(lang === 'ar' ? /مساعد.*آلي/.test(greet) : /automated assistant/i.test(greet), `${lang}: greeting says it is an automated assistant`);
     check(lang === 'ar' ? d.getElementById('aeS').textContent.includes('آلي') : /automated/i.test(d.getElementById('aeS').textContent), `${lang}: header labels it automated`);
-    check(!d.getElementById('aeD').hidden, `${lang}: draft badge shown while FAQ not approved`);
+    check(d.getElementById('aeD').hidden === !!w.EDU_ASSISTANT_FAQ.approved, `${lang}: draft badge shown only while FAQ not approved`);
 
     /* 1) سؤال معروف */
     let m = await ask(P, lang === 'ar' ? 'بتعملوا تصميم مواقع وتطبيقات؟' : 'Do you design websites and apps?');

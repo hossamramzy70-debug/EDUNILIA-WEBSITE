@@ -38,7 +38,7 @@ python3 tests/shots.py /tmp/edu
 - رابط KEDU SCHOOL OS الرسمي يبقى كما هو.
 
 ## «اسأل إيدونيليا» (نسخة اختبار)
-- يرد من `components/assistant-faq.js` فقط. `approved: false` = مسودة تنتظر اعتماد حسام.
+- يرد من `components/assistant-faq.js` فقط. النص اعتمده حسام (2026-12-19، `approved: true`)؛ أي تعديل يحتاج اعتمادًا جديدًا.
 - لا أسعار ولا مواعيد ولا روابط مدارس خاصة. كلام الزائر سؤال فقط: لا يُحفظ ولا يُرسل ولا يُنفَّذ.
 - التحويل لموظف: `channel.type = 'none'` حتى تُعتمد قناة رسمية، والمساعد يقول ذلك بصراحة. لا يعرض «تم الإرسال» أبدًا.
 - الاختبار: `npm i --no-save jsdom@24 && node tests/assistant.test.cjs`

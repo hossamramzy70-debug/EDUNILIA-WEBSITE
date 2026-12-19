@@ -49,6 +49,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 12px;color:var(--
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ft a{text-decoration:none;color:#E8F4F8}.ft a:hover{color:var(--gold2)}
 .ft small{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;border-top:1px solid rgb(255 255 255/.12);color:#8FB2C2;font-size:13px}
 @media(max-width:700px){.ft .wrap{grid-template-columns:1fr}}
+@media(max-width:700px){.lang{min-height:44px;min-width:44px}.ft ul{gap:2px}.ft ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
 dialog{width:min(560px,calc(100% - 24px));border:0;border-radius:22px;padding:0;box-shadow:0 30px 80px rgb(0 30 60/.35);color:var(--ink)}
 dialog::backdrop{background:rgb(6 30 48/.55);backdrop-filter:blur(3px)}
 dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px}

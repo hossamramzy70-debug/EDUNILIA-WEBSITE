@@ -2,6 +2,18 @@
    It turns browser-only actions into native ones: printing, saving generated files (Excel/CSV/JSON/PDF),
    and opening popups. It sends only what the user chose to print or save, and only to this app. */
 (function () {
+  /* Inside the installed Android app the site's «تثبيت التطبيق» button has no job (the app is already installed),
+     so it is hidden here only. In a normal browser the website keeps showing it as before. */
+  window.__infoCenterAndroidApp = true;
+  if (!window.__infoCenterHideInstall) {
+    window.__infoCenterHideInstall = true;
+    var hide = function () {
+      var st = document.createElement('style');
+      st.textContent = '.install-app-btn,#installHelpDialog{display:none!important}';
+      (document.head || document.documentElement).appendChild(st);
+    };
+    if (document.documentElement) hide(); else document.addEventListener('DOMContentLoaded', hide);
+  }
   if (window.__infoCenterBridge || typeof InfoCenterNative === 'undefined') return;
   window.__infoCenterBridge = true;
   var send = function (o) { try { InfoCenterNative.postMessage(JSON.stringify(o)); } catch (e) {} };

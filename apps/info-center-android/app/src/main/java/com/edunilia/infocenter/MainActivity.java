@@ -147,6 +147,8 @@ public class MainActivity extends AppCompatActivity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        // Lets the site tell it's running inside the installed Android app (not a browser).
+        s.setUserAgentString(s.getUserAgentString() + " EduniliaInfoCenterAndroid/" + BuildConfig.VERSION_NAME);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setSupportMultipleWindows(true);
         w.setBackgroundColor(getColor(R.color.ic_sky));

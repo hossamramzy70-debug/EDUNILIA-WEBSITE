@@ -55,7 +55,7 @@ dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px}
 dialog h3{grid-column:1/-1;margin:0;font-size:24px}dialog .d{grid-column:1/-1;margin:-6px 0 4px;color:var(--mute)}
 dialog label{display:grid;gap:5px;font-size:14px;font-weight:600}
 dialog .w{grid-column:1/-1}
-dialog input,dialog select,dialog textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font:16px inherit;font-family:inherit;color:var(--ink);background:#fff}
+dialog input,dialog select,dialog textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
 dialog textarea{min-height:90px;resize:vertical}
 .note{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:12px;background:#FFF7E3;color:#6B5014;font-size:13.5px}
 .st{grid-column:1/-1;margin:0;min-height:1.4em;font-weight:600;color:#087A70}
@@ -69,4 +69,4 @@ dialog .acts{grid-column:1/-1}
 .card{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .field{display:grid;gap:5px;font-size:14px;font-weight:600}
-.field input,.field select,.field textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font:16px inherit;font-family:inherit;color:var(--ink);background:#fff}
+.field input,.field select,.field textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}

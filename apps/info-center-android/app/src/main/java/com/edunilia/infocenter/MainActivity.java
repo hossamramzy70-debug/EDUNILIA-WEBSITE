@@ -24,7 +24,10 @@ import android.util.Base64;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.webkit.CookieManager;
+import android.webkit.GeolocationPermissions;
 import android.webkit.MimeTypeMap;
 import android.webkit.URLUtil;
 import android.webkit.ValueCallback;
@@ -68,8 +71,13 @@ import java.util.Set;
  */
 public class MainActivity extends AppCompatActivity {
 
-    /** The only host the app itself shows. Everything else (Google Drive/Docs, WhatsApp, phone, other sites) opens outside. */
+    /** The host the app itself shows. Everything else (Google Drive/Docs, WhatsApp, phone, other sites) opens outside. */
     private static final String APP_HOST = BuildConfig.APP_HOST;
+    /** If the hosting asks to sign in with ChatGPT first, that sign-in has to stay inside the app so the session comes back here. */
+    private static final String[] SIGN_IN_HOSTS = {"chatgpt.com", "auth.openai.com", "openai.com"};
+    private static final int LOCATION_REQUEST = 41;
+    private GeolocationPermissions.Callback geoCallback;
+    private String geoOrigin;
 
     private WebView web;
     private View offline;
@@ -129,6 +137,7 @@ public class MainActivity extends AppCompatActivity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
+        s.setGeolocationEnabled(true);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportZoom(true);
@@ -197,6 +206,17 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             @Override public void onCloseWindow(WebView window) { if (window == popupWeb) closePopup(); }
+            @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                // Location only for the Information Center itself (guidance visit check-in), never for other sites.
+                Uri o = Uri.parse(origin);
+                if (!"https".equals(o.getScheme()) || o.getHost() == null || !o.getHost().equalsIgnoreCase(APP_HOST)) { cb.invoke(origin, false, false); return; }
+                if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    cb.invoke(origin, true, false); return;
+                }
+                geoCallback = cb; geoOrigin = origin;
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, LOCATION_REQUEST);
+            }
         });
     }
 
@@ -287,6 +307,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void downloadHttp(String url, String ua, String disposition, String mime) {
+        if (url == null || !url.startsWith("https://")) { Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show(); return; }
         try {
             String name = URLUtil.guessFileName(url, disposition, mime);
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
@@ -323,7 +344,10 @@ public class MainActivity extends AppCompatActivity {
     /* ---------- links, back button, offline ---------- */
     private static boolean isInside(Uri u) {
         if (!"https".equals(u.getScheme()) || u.getHost() == null) return false;
-        return u.getHost().equalsIgnoreCase(APP_HOST);
+        String h = u.getHost().toLowerCase(java.util.Locale.ROOT);
+        if (h.equals(APP_HOST)) return true;
+        for (String ok : SIGN_IN_HOSTS) if (h.equals(ok) || h.endsWith("." + ok)) return true;
+        return false;
     }
 
     private void openOutside(Uri u) {
@@ -404,6 +428,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
+        super.onRequestPermissionsResult(code, perms, results);
+        if (code != LOCATION_REQUEST || geoCallback == null) return;
+        boolean ok = false;
+        for (int r : results) if (r == PackageManager.PERMISSION_GRANTED) ok = true;
+        geoCallback.invoke(geoOrigin, ok, false);
+        geoCallback = null; geoOrigin = null;
+    }
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
     @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); }

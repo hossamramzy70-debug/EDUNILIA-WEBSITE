@@ -6,7 +6,7 @@ plugins { id 'com.android.application' }
 def ORIGINAL_URL = "https://khosous-school-information-center.vsanew6.chatgpt.site/"
 def APP_URL = (project.findProperty('infoCenterUrl') ?: ORIGINAL_URL).toString().trim()
 if (!(APP_URL ==~ /https:\/\/[a-z0-9.-]+\/?/)) throw new GradleException("infoCenterUrl لازم يكون https://<host>/ بس")
-def APP_HOST = new URI(APP_URL).host
+def APP_HOST = new URI(APP_URL).host.toLowerCase()
 def ks = System.getenv("INFOCENTER_KEYSTORE_PATH")
 
 android {
@@ -16,9 +16,10 @@ android {
         applicationId 'com.edunilia.infocenter'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '281.1'
-        buildConfigField 'String', 'APP_URL', "\"${APP_URL}\""
+        versionCode 2
+        versionName '281.2'
+        // بيفتح صفحة التطبيق نفسها مباشرة (نفس اللي بتظهر جوه الصفحة الرئيسية)، عشان الطباعة والحفظ يشتغلوا على الصفحة كلها.
+        buildConfigField 'String', 'APP_URL', "\"${APP_URL.endsWith('/') ? APP_URL : APP_URL + '/'}app/index.html\""
         buildConfigField 'String', 'APP_HOST', "\"${APP_HOST}\""
     }
     buildFeatures { buildConfig true }

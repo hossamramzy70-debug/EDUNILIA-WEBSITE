@@ -19,7 +19,15 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
         with: { gradle-version: '8.7' }
+      - name: Signing key (used when the repository has it)
+        env: { KS: '${{ secrets.INFOCENTER_KEYSTORE_BASE64 }}' }
+        run: |
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/infocenter.jks"; echo "INFOCENTER_KEYSTORE_PATH=$RUNNER_TEMP/infocenter.jks" >> "$GITHUB_ENV"; fi
       - name: Build Info Center APK
+        env:
+          INFOCENTER_KEYSTORE_PASSWORD: ${{ secrets.INFOCENTER_KEYSTORE_PASSWORD }}
+          INFOCENTER_KEY_ALIAS: ${{ secrets.INFOCENTER_KEY_ALIAS }}
+          INFOCENTER_KEY_PASSWORD: ${{ secrets.INFOCENTER_KEY_PASSWORD }}
         run: |
           gradle -p apps/info-center-android assembleRelease --stacktrace
           mkdir -p apk && cp apps/info-center-android/app/build/outputs/apk/release/*.apk apk/InfoCenter-Khosous-test.apk

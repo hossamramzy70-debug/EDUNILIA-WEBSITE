@@ -26,4 +26,9 @@
     <string name="n_open_app">افتح مركز المعلومات عشان تشوفهم</string>
     <string name="n_confidential">رسالة سرية، افتح التطبيق عشان تشوفها</string>
     <string name="n_locked">في جديد في مركز المعلومات</string>
+    <string name="n_ready_title">الإشعارات اشتغلت ✓</string>
+    <string name="n_ready_unread">هيوصلك إشعار بكل جديد. عندك دلوقتي %1$d غير مقروء.</string>
+    <string name="n_ready_none">هيوصلك إشعار بكل إعلان أو وارد جديد.</string>
+    <string name="notify_off">الإشعارات مقفولة للتطبيق ده</string>
+    <string name="notify_turn_on">تشغيل</string>
 </resources>

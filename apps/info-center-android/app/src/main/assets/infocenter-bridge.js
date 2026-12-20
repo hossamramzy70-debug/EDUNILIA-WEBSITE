@@ -60,6 +60,24 @@
   /* printing: Android WebView ignores window.print(), so ask the app to open the system print / Save as PDF screen */
   window.print = function () { send({ t: 'print', title: document.title || 'InfoCenter' }); };
 
+  /* Notifications (phase 2): when the app asks, get a notifications-only device token from the server with the
+     sign-in this page already has, and hand it to the app. It works only for «what's new», never as a sign-in. */
+  if (window.top === window) {
+    var notifyTries = 0, notifyTimer = null;
+    window.__icRegisterNotify = function () {
+      if (notifyTimer) { clearTimeout(notifyTimer); notifyTimer = null; }
+      fetch('/api/mobile/v1/notify-token', { method: 'POST', credentials: 'include', cache: 'no-store',
+        headers: { 'x-infocenter-app': 'android', 'content-type': 'application/json' }, body: '{}' })
+        .then(function (r) {
+          if (r.status === 404) { send({ t: 'notify-unsupported' }); return null; }
+          if (r.status === 401 || r.status === 403) { if (++notifyTries < 40) notifyTimer = setTimeout(window.__icRegisterNotify, 45000); return null; }
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) { if (j && j.token) send({ t: 'notify-token', token: j.token, account: j.account || '', expiresAt: j.expiresAt || '' }); })
+        .catch(function () { if (++notifyTries < 40) notifyTimer = setTimeout(window.__icRegisterNotify, 45000); });
+    };
+  }
+
   /* popups opened with window.open('') for print previews keep working, and their print goes to the popup */
   var origOpen = window.open;
   window.open = function (url, target, features) {

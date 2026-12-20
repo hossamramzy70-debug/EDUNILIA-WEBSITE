@@ -16,8 +16,8 @@ android {
         applicationId 'com.edunilia.infocenter'
         minSdk 24
         targetSdk 34
-        versionCode 6
-        versionName '281.6'
+        versionCode 7
+        versionName '281.7'
         // بيفتح صفحة التطبيق نفسها مباشرة (نفس اللي بتظهر جوه الصفحة الرئيسية)، عشان الطباعة والحفظ يشتغلوا على الصفحة كلها.
         buildConfigField 'String', 'APP_URL', "\"${APP_URL.endsWith('/') ? APP_URL : APP_URL + '/'}app/index.html\""
         buildConfigField 'String', 'APP_HOST', "\"${APP_HOST}\""

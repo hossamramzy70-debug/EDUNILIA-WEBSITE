@@ -201,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             @Override public void onPageFinished(WebView view, String url) {
-                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); onPageReady(); openPending(); }
+                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); onPageReady(); openPending(); registerNotify(); }
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (!isPopup && req.isForMainFrame()) { showOffline(true); splashDone = true; onPageReady(); }
@@ -280,6 +280,8 @@ public class MainActivity extends AppCompatActivity {
                 case "print-popup": print(popupWeb != null ? popupWeb : from, o.optString("title", getString(R.string.app_name))); break;
                 case "save": saveBase64(o.optString("name"), o.optString("mime"), o.optString("data")); break;
                 case "download": downloadHttp(o.optString("url"), null, null, null); break;
+                case "notify-token": InboxNotifier.saveDeviceToken(this, o.optString("token"), o.optString("account")); break;
+                case "notify-unsupported": InboxNotifier.markServerUnsupported(this); break;
                 default: break;
             }
         } catch (Exception ignored) { }
@@ -503,8 +505,14 @@ public class MainActivity extends AppCompatActivity {
         new Handler(Looper.getMainLooper()).postDelayed(this::hideIntro, wait);
     }
 
+    private boolean notifyChecked;
     private void hideIntro() {
-        askNotifyOnce();
+        if (!notifyChecked) {
+            notifyChecked = true;
+            boolean askedBefore = getSharedPreferences("infocenter-notify", MODE_PRIVATE).getBoolean("asked", false);
+            askNotifyOnce();
+            if (askedBefore) new Handler(Looper.getMainLooper()).postDelayed(this::showNotifyHint, 2500);
+        }
         if (intro == null || intro.getVisibility() != View.VISIBLE) return;
         if (introSpin != null) introSpin.cancel();
         introLogo.animate().rotationY(0f).rotationX(0f).scaleX(1.35f).scaleY(1.35f).setDuration(380)
@@ -528,6 +536,27 @@ public class MainActivity extends AppCompatActivity {
         setIntent(intent);
         String open = intent.getStringExtra(InboxNotifier.EXTRA_OPEN);
         if (open != null) { pendingOpen = open; if (pageReady) openPending(); }
+    }
+
+    /** Asks the page (signed in already) to get a notifications-only token from the server when the app needs one. */
+    private void registerNotify() {
+        if (web == null || !InboxNotifier.needsDeviceToken(this)) return;
+        web.evaluateJavascript("window.__icRegisterNotify&&window.__icRegisterNotify()", null);
+    }
+
+    /** If notifications are switched off for the app, say so once each time the app opens, with a button to turn them on. */
+    private boolean notifyHintShown;
+    private void showNotifyHint() {
+        if (notifyHintShown || web == null) return;
+        notifyHintShown = true;
+        boolean on = androidx.core.app.NotificationManagerCompat.from(this).areNotificationsEnabled();
+        if (on) return;
+        com.google.android.material.snackbar.Snackbar.make(web, R.string.notify_off, 9000)
+                .setAction(R.string.notify_turn_on, v -> {
+                    Intent i = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    try { startActivity(i); } catch (ActivityNotFoundException e) { Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_SHORT).show(); }
+                }).show();
     }
 
     /** Opens the screen a notification pointed to by pressing the page's own button for it (after sign-in loads). */

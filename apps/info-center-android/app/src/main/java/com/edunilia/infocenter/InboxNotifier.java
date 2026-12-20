@@ -94,29 +94,84 @@ public class InboxNotifier extends Worker {
     @NonNull @Override public Result doWork() {
         Context ctx = getApplicationContext();
         SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        // 1) Preferred (after the server update): the notifications-only device token, good for 30 days.
+        String device = p.getString(K_TOKEN, null);
+        if (device != null) {
+            try {
+                Http r = get("/api/mobile/v1/notify-feed", "Notify " + device);
+                if (r.code == 200) {
+                    JSONObject body = new JSONObject(r.body);
+                    handle(ctx, p, body.optString("account", p.getString(K_ACCOUNT, "unknown")), body.optJSONArray("items"));
+                    status(p, "ok-device");
+                    return Result.success();
+                }
+                if (r.code == 401) { p.edit().remove(K_TOKEN).remove(K_ISSUED).apply(); status(p, "device-expired"); }
+                else if (r.code != 404) { status(p, "http-" + r.code); return Result.retry(); }
+                // 404: server not updated yet -> fall back to the sign-in below
+            } catch (Exception e) { status(p, "error"); return Result.retry(); }
+        }
+        // 2) Fallback (works with the current server): the app's own web sign-in, valid 12 hours after last use.
         String token = sessionToken();
-        if (token == null) { p.edit().putString("last", "no-session " + System.currentTimeMillis()).apply(); return Result.success(); }
-        String account = accountOf(token);
+        if (token == null) { status(p, "no-session"); return Result.success(); }
         try {
-            HttpURLConnection c = (HttpURLConnection) new URL("https://" + BuildConfig.APP_HOST + "/api/mobile/v1/inbox").openConnection();
-            c.setConnectTimeout(20000);
-            c.setReadTimeout(30000);
-            c.setRequestProperty("Authorization", "Bearer " + token);
-            c.setRequestProperty("Accept", "application/json");
-            c.setRequestProperty("User-Agent", "EduniliaInfoCenterAndroid/" + BuildConfig.VERSION_NAME + " (notifications)");
-            int code = c.getResponseCode();
-            if (code == 401) { c.disconnect(); p.edit().putString("last", "signed-out " + System.currentTimeMillis()).apply(); return Result.success(); }
-            if (code != 200) { c.disconnect(); p.edit().putString("last", "http-" + code + " " + System.currentTimeMillis()).apply(); return Result.retry(); }
-            JSONObject body;
-            try (InputStream in = c.getInputStream()) { body = new JSONObject(readAll(in)); }
-            c.disconnect();
-            handle(ctx, p, account, body.optJSONArray("items"));
-            p.edit().putString("last", "ok " + System.currentTimeMillis()).apply();
+            Http r = get("/api/mobile/v1/inbox", "Bearer " + token);
+            if (r.code == 401) { status(p, "signed-out"); return Result.success(); }
+            if (r.code != 200) { status(p, "http-" + r.code); return Result.retry(); }
+            handle(ctx, p, accountOf(token), new JSONObject(r.body).optJSONArray("items"));
+            status(p, "ok-session");
             return Result.success();
         } catch (Exception e) {
-            p.edit().putString("last", "error " + System.currentTimeMillis()).apply();
+            status(p, "error");
             return Result.retry();
         }
+    }
+
+    private static final String K_TOKEN = "device-token", K_ACCOUNT = "device-account", K_ISSUED = "device-issued", K_UNSUPPORTED = "server-unsupported";
+
+    private static void status(SharedPreferences p, String s) { p.edit().putString("last", s + " " + System.currentTimeMillis()).apply(); }
+
+    /** The page got a notifications-only token for this device: keep it, drop the older one on the server, check now. */
+    static void saveDeviceToken(Context ctx, String token, String account) {
+        if (token == null || !token.matches("ntf_[A-Za-z0-9_-]{20,100}")) return;
+        SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        final String old = p.getString(K_TOKEN, null);
+        p.edit().putString(K_TOKEN, token).putString(K_ACCOUNT, account == null || account.isEmpty() ? "unknown" : account)
+                .putLong(K_ISSUED, System.currentTimeMillis()).remove(K_UNSUPPORTED).apply();
+        if (old != null && !old.equals(token)) new Thread(() -> { try { request("DELETE", "/api/mobile/v1/notify-token", "Notify " + old); } catch (Exception ignored) { } }).start();
+        schedule(ctx);
+    }
+
+    static void markServerUnsupported(Context ctx) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong(K_UNSUPPORTED, System.currentTimeMillis()).apply();
+    }
+
+    /** True when the app has no device token, or it is a week old (refreshed while the user is signed in). */
+    static boolean needsDeviceToken(Context ctx) {
+        SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        if (now - p.getLong(K_UNSUPPORTED, 0) < 6 * 60 * 60 * 1000L) return false; // server not updated yet: ask again later
+        if (p.getString(K_TOKEN, null) == null) return true;
+        return now - p.getLong(K_ISSUED, 0) > 7L * 24 * 60 * 60 * 1000;
+    }
+
+    private static final class Http { int code; String body = ""; }
+
+    private static Http get(String path, String authorization) throws java.io.IOException { return request("GET", path, authorization); }
+
+    private static Http request(String method, String path, String authorization) throws java.io.IOException {
+        HttpURLConnection c = (HttpURLConnection) new URL("https://" + BuildConfig.APP_HOST + path).openConnection();
+        try {
+            c.setRequestMethod(method);
+            c.setConnectTimeout(20000);
+            c.setReadTimeout(30000);
+            c.setRequestProperty("Authorization", authorization);
+            c.setRequestProperty("Accept", "application/json");
+            c.setRequestProperty("User-Agent", "EduniliaInfoCenterAndroid/" + BuildConfig.VERSION_NAME + " (notifications)");
+            Http r = new Http();
+            r.code = c.getResponseCode();
+            if (r.code == 200) try (InputStream in = c.getInputStream()) { r.body = readAll(in); }
+            return r;
+        } finally { c.disconnect(); }
     }
 
     private void handle(Context ctx, SharedPreferences p, String account, JSONArray items) {
@@ -141,6 +196,7 @@ public class InboxNotifier extends Worker {
             else messages.add(it);
         }
         // keep only the newest ids so the list stays small
+        if (firstTime) confirm(ctx, items);
         List<String> keep = new ArrayList<>(seen);
         if (keep.size() > MAX_SEEN) keep = keep.subList(keep.size() - MAX_SEEN, keep.size());
         p.edit().putString(seenKey, String.join("\n", keep)).apply();
@@ -149,6 +205,22 @@ public class InboxNotifier extends Worker {
         notifyGroup(ctx, CH_ANNOUNCE, 101, announce, R.string.n_announce_one, R.string.n_announce_many, OPEN_ANNOUNCEMENTS);
         notifyGroup(ctx, CH_INCOMING, 102, incoming, R.string.n_incoming_one, R.string.n_incoming_many, OPEN_INCOMING);
         notifyGroup(ctx, CH_MESSAGES, 103, messages, R.string.n_message_one, R.string.n_message_many, OPEN_MESSAGES);
+    }
+
+    /** First successful check for an account: one notification that says notifications work, with the unread count. */
+    private void confirm(Context ctx, JSONArray items) {
+        if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        int unread = 0;
+        for (int i = 0; i < items.length(); i++) { JSONObject it = items.optJSONObject(i); if (it != null && it.optBoolean("unread") && !"announcement".equals(it.optString("kind"))) unread++; }
+        Intent i = new Intent(ctx, MainActivity.class).putExtra(EXTRA_OPEN, OPEN_INCOMING).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent pi = PendingIntent.getActivity(ctx, 100, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String text = unread > 0 ? ctx.getString(R.string.n_ready_unread, unread) : ctx.getString(R.string.n_ready_none);
+        NotificationCompat.Builder b = new NotificationCompat.Builder(ctx, CH_MESSAGES)
+                .setSmallIcon(R.drawable.ic_stat_notify).setColor(ctx.getColor(R.color.ic_blue))
+                .setContentTitle(ctx.getString(R.string.n_ready_title)).setContentText(text)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+                .setAutoCancel(true).setContentIntent(pi);
+        try { NotificationManagerCompat.from(ctx).notify(100, b.build()); } catch (SecurityException ignored) { }
     }
 
     private void notifyGroup(Context ctx, String channel, int id, List<JSONObject> list, int oneTitle, int manyTitle, String open) {

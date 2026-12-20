@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Market — EDUNILIA Technology</title>
+<meta name="description" content="Explore EDUNILIA's digital services and request a tailored quote for education tools, websites, business applications, design and video.">
+<meta name="theme-color" content="#084DA2">
+<link rel="icon" href="logos/edunilia-mark.webp">
+<link rel="stylesheet" href="themes/edunilia.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+.market-hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:28px}
+.market-hero .kicker{color:#B8F1ED;margin-bottom:10px}
+.market-hero .gold{margin-top:24px}
+.market-hero .hero-art{justify-self:center;max-width:290px;width:100%;height:auto;filter:drop-shadow(0 12px 30px rgb(0 20 42/.22))}
+.market-main{padding-block:16px 64px}
+.market-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
+.market-tools input{flex:1 1 245px;min-height:48px;padding:10px 15px;border:1.5px solid #C9DCE6;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+.market-filters{display:flex;flex-wrap:wrap;gap:7px}
+.market-filters button{border:1px solid #C9DCE6;border-radius:999px;padding:9px 15px;min-height:44px;color:var(--ink);background:#fff;font:600 14px Montserrat,sans-serif;cursor:pointer}
+[dir=rtl] .market-filters button{font-family:Cairo,sans-serif}
+.market-filters button[aria-pressed=true]{background:var(--sapph);color:#fff;border-color:var(--sapph)}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.market-heading h2{margin:0}
+.market-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.market-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:255px;padding:23px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(155deg,#fff 60%,#F0FAFA);box-shadow:0 8px 24px rgb(8 77 162/.06)}
+.market-card .market-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#0D918F,var(--sapph));color:#fff}
+.market-card .market-icon .ico{width:27px;height:27px}
+.market-card h3{font-size:19px;margin:2px 0 0}
+.market-card p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.65}
+.market-card .market-bottom{width:100%;margin-top:auto;padding-top:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.market-card .market-price{font-size:13px;font-weight:700;color:#42667D}
+.market-card .btn{min-height:43px;padding:8px 16px}
+.market-empty{grid-column:1/-1;padding:25px;border:1px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute)}
+.market-request{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:start;background:linear-gradient(145deg,#EEF8F9,#F5F9FF);border:1px solid var(--line);border-radius:24px;margin-top:38px;padding:clamp(20px,4vw,40px)}
+.market-request p{color:var(--mute);margin:0 0 14px}
+.market-request form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+.market-request .wide{grid-column:1/-1}
+.market-request textarea{resize:vertical;min-height:104px}
+.market-request .hint{font-size:13px;color:var(--mute);margin:0}
+.market-request .market-error{color:#B3261E;margin:0;font-size:14px}
+.market-request .btn{justify-content:center}
+@media(max-width:900px){.market-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.market-request{grid-template-columns:1fr}.market-hero .hero-art{max-width:210px}}
+@media(max-width:600px){.market-hero .wrap{grid-template-columns:1fr}.market-hero .hero-art{display:none}.market-catalog{grid-template-columns:1fr}.market-card{min-height:0}.market-request form{grid-template-columns:1fr;padding:16px}.market-card .market-bottom{padding-top:12px}.market-request .btn{width:100%}.market-heading{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body data-page="market" data-title="pg_market">
+<section class="phero market-hero"><div class="wrap">
+<div><div class="crumbs"><a href="index.html" data-i18n="home"></a><span>/</span><span data-i18n="pg_market"></span></div>
+<p class="kicker">EDUNILIA AI MARKET</p><h1 data-m="hero"></h1><p data-m="lead"></p><a class="btn gold" href="#market-catalog" data-m="browse"></a></div>
+<img class="hero-art" src="logos/edunilia-mark.webp" alt="" width="540" height="382">
+</div></section>
+<main class="wrap market-main">
+<section id="market-catalog">
+<div class="market-heading"><h2 data-m="catalog"></h2><span id="market-count" role="status"></span></div>
+<div class="market-tools"><input id="market-search" type="search" data-m-ph="search" data-m-label="search"><div class="market-filters" id="market-filters" role="group" data-m-label="filter"></div></div>
+<div class="market-catalog" id="market-items"></div>
+</section>
+<section class="market-request" id="market-request">
+<div><h2 data-m="request"></h2><p data-m="requestLead"></p><p data-m="priceNote"></p></div>
+<form id="market-form">
+<label class="field wide"><span data-m="service"></span><select id="market-service" required></select></label>
+<label class="field"><span data-m="name"></span><input id="market-name" autocomplete="name" maxlength="100" required></label>
+<label class="field"><span data-m="org"></span><input id="market-org" autocomplete="organization" maxlength="100"></label>
+<label class="field wide"><span data-m="details"></span><textarea id="market-details" maxlength="1000" data-m-ph="detailPh" required></textarea></label>
+<p class="hint wide" data-m="privacy"></p>
+<button class="btn gold wide" id="market-send" type="submit" data-m="send"></button>
+<p class="market-error wide" id="market-error" role="status" hidden></p>
+</form>
+</section>
+<noscript><p>JavaScript is required to browse services and prepare requests. / يلزم تفعيل JavaScript لاستعراض الخدمات وتجهيز الطلب.</p></noscript>
+</main>
+<script src="localization/strings.js"></script>
+<script src="products/products.js"></script>
+<script src="products/catalog.js"></script>
+<script src="components/shell.js"></script>
+<script src="components/assistant-faq.js"></script>
+<script src="components/market.js"></script>
+<script src="components/assistant.js"></script>
+</body>
+</html>

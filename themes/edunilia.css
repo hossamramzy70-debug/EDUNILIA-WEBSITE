@@ -34,7 +34,7 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 12px;color:var(--
 .hd .gold{min-height:44px;padding:8px 22px}
 .burger{display:none;margin-inline-start:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .burger svg,.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:1180px){.burger{display:grid;place-items:center}.nav{display:none;position:absolute;inset:76px 0 auto;flex-direction:column;align-items:stretch;padding:12px max(4vw,16px) 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgb(8 77 162/.12)}.nav.open{display:flex}.nav a{font-size:16px;padding:12px}.hd .wrap{position:relative}}
+@media(max-width:1420px){.burger{display:grid;place-items:center}.nav{display:none;position:absolute;inset:76px 0 auto;flex-direction:column;align-items:stretch;padding:12px max(4vw,16px) 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgb(8 77 162/.12)}.nav.open{display:flex}.nav a{font-size:16px;padding:12px}.hd .wrap{position:relative}}
 .band{padding:clamp(56px,7vw,96px) 0}
 .tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .t-live{background:#E2F7F4;color:#087A70}.t-dev{background:#FFF4DC;color:#8A6416}.t-soon{background:#EAF0F7;color:#3D5872}
@@ -70,3 +70,6 @@ dialog .acts{grid-column:1/-1}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .field{display:grid;gap:5px;font-size:14px;font-weight:600}
 .field input,.field select,.field textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font:16px inherit;font-family:inherit;color:var(--ink);background:#fff}
+
+/* Keep the extra Market link within the existing desktop header. */
+@media(min-width:1421px){.hd .nav{gap:0}.hd .nav a{font-size:14px;padding-inline:7px}.hd .gold{padding-inline:16px}.hd .wrap{gap:14px}}

@@ -1,6 +1,7 @@
 /* EDUNILIA — نصوص الموقع بالعربية والإنجليزية. عدّل النص هنا فقط، بدون لمس التصميم. */
 window.EDU_I18N = {
   en: {
+    nav_market: 'AI Market', pg_market: 'AI Market',
     nav_plans: 'Plans', other: 'Other', pg_sector: 'Business sectors', sec_caps: 'What we deliver', sec_prod: 'Related products',
     pg_schools: 'Solutions for schools', sch_lead: 'For public and private schools, every stage, multi-stage, language and technical schools, and education administrations.',
     sch_avail: 'Available now in KEDU SCHOOL OS V50', sch_plan: 'Planned', sch_types: 'Built for', sch_sub: 'Request subscription',
@@ -54,6 +55,7 @@ window.EDU_I18N = {
     preview: 'Design preview — phase 1', rights: 'EDUNILIA Technology'
   },
   ar: {
+    nav_market: 'المتجر الرقمي', pg_market: 'المتجر الرقمي',
     nav_plans: 'الباقات', other: 'أخرى', pg_sector: 'قطاعات الأعمال', sec_caps: 'اللي بنقدمه', sec_prod: 'المنتجات المرتبطة',
     pg_schools: 'حلول المدارس', sch_lead: 'للمدارس الحكومية والخاصة، لكل المراحل، والمدارس متعددة المراحل ومدارس اللغات والتعليم الفني، والإدارات التعليمية.',
     sch_avail: 'متاح الآن في KEDU SCHOOL OS V50', sch_plan: 'مخطط له', sch_types: 'مناسب لـ', sch_sub: 'طلب اشتراك',

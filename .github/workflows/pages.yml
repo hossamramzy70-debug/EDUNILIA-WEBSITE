@@ -62,7 +62,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html sector.html schools.html plans.html downloads.html brand.html .nojekyll themes components localization products logos branding icons _site/
+          cp -r index.html sector.html schools.html plans.html downloads.html brand.html market.html .nojekyll themes components localization products logos branding icons _site/
           mkdir -p _site/downloads
           cp apk/KEDU-V50.apk _site/downloads/KEDU-V50.apk
           cp win/KEDU-V50-Setup.exe _site/downloads/KEDU-V50-Setup.exe

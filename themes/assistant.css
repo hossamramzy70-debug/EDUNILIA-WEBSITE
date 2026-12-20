@@ -38,3 +38,6 @@
  .ae-launch{min-height:50px;padding-block:8px;padding-inline:12px 16px;font-size:14px}
 }
 @media print{.ae{display:none}}
+
+/* V2 — explicit conversation reset and service selection. */
+.ae-x:disabled{opacity:.5;cursor:wait}.ae-service-options{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.ae-service-options button,.ae-service-options a{justify-content:center;border-radius:12px;white-space:normal;text-align:center}.ae-hd .ae-x{flex:none;width:36px;height:36px}

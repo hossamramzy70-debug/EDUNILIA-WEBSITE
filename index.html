@@ -30,6 +30,9 @@
 .hero .ghost{color:#fff;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.32);backdrop-filter:blur(6px)}
 .hero .ghost:hover{background:rgb(255 255 255/.16);transform:translateY(-2px)}
 .btn .ico{width:18px;height:18px;stroke-width:2.2}
+.hero .market-cta{color:#152D3A;background:linear-gradient(150deg,#FFF1C6,#E1BB69);border:1px solid #FFE2A2;box-shadow:0 5px 20px rgb(212 175 103/.3)}
+.hero .market-cta:hover{background:linear-gradient(150deg,#FFF8E0,#EAC675);transform:translateY(-2px)}
+.hero .market-cta .ico{width:24px;height:24px;stroke-width:1.8;flex:none}
 .vis{position:relative;aspect-ratio:1.38;width:100%;max-width:640px;justify-self:end}
 .vis svg.net{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .net path{vector-effect:non-scaling-stroke;fill:none;stroke:rgb(150 240 240/.45);stroke-width:1.1;stroke-dasharray:4 6;animation:flow 6s linear infinite}
@@ -61,6 +64,7 @@
    <p class="lead" data-i18n="hero_lead">Human-centered technology for schools, institutions and businesses.</p>
    <div class="row">
     <a class="btn gold" href="schools.html"><span data-i18n="b_solutions">Explore Our Solutions</span><svg class="ico arrow"><use href="icons/sprite.svg#i-arrow"/></svg></a>
+    <a class="btn market-cta" id="home-market" href="market.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1 12H5L4 9Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M9 15h6m-3-3v6"/></svg><span data-i18n="nav_market">AI Market</span></a>
     <a class="btn ghost" href="#products" data-i18n="b_products">Explore our products</a>
     <a class="btn ghost" href="downloads.html" data-i18n="b_download">Download apps</a>
     <button class="btn ghost" type="button" data-demo data-i18n="b_demo">Request a demo</button>

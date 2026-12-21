@@ -52,7 +52,7 @@ window.EDU_I18N = {
     f_send: 'Send request', f_close: 'Close',
     f_note: 'Preview: requests are not stored yet. Sending will be connected to the secure server in the next phase.',
     f_done: 'Thank you. Your request is ready — it will be delivered once the server is connected.', f_err: 'Please fill in your name and institution.',
-    foot_d: 'Empowering Innovation. People • Technology • Growth', foot_contact: 'Official contact details will be added after the owner approves them.',
+    foot_d: 'Empowering Innovation. People • Technology • Growth', foot_wa: 'WhatsApp:',
     preview: 'Design preview — phase 1', rights: 'EDUNILIA Technology'
   },
   ar: {
@@ -107,7 +107,7 @@ window.EDU_I18N = {
     f_send: 'إرسال الطلب', f_close: 'إغلاق',
     f_note: 'معاينة: الطلبات لا تُحفظ بعد. سيُربط الإرسال بالخادم الآمن في المرحلة التالية.',
     f_done: 'شكرًا لك. طلبك جاهز وسيُرسل بعد ربط الخادم.', f_err: 'اكتب الاسم واسم المؤسسة.',
-    foot_d: 'نمكّن الابتكار. الإنسان • التكنولوجيا • النمو', foot_contact: 'تُضاف بيانات التواصل الرسمية بعد اعتماد المالك.',
+    foot_d: 'نمكّن الابتكار. الإنسان • التكنولوجيا • النمو', foot_wa: 'واتساب:',
     preview: 'معاينة التصميم — المرحلة الأولى', rights: 'إيدونيليا للتكنولوجيا'
   }
 };

@@ -151,6 +151,30 @@
 .pc p{margin:0 0 12px;font-size:14px;color:var(--mute);line-height:1.5}
 @media(max-width:900px){.hub .top,.feat{grid-template-columns:1fr}}
 </style>
+<section class="band vid" id="video" aria-labelledby="vidT">
+ <div class="wrap">
+  <div class="top reveal"><p class="kicker" data-i18n="vid_k">EDUNILIA VIDEO</p><h2 id="vidT" data-i18n="vid_t">See EDUNILIA in action</h2><p data-i18n="vid_d"></p></div>
+  <!-- YouTube video: put the 11-character video id in data-yt (from youtube.com/watch?v=ID or youtu.be/ID) -->
+  <div class="vbox reveal" id="vbox" data-yt=""></div>
+ </div>
+</section>
+<style>
+.vid{background:#fff}
+.vid .top{max-width:720px;margin-bottom:26px}.vid .top p{margin:0;color:var(--mute)}
+.vbox{position:relative;aspect-ratio:16/9;width:100%;max-width:980px;margin-inline:auto;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#0A5E86,#0B7C99 55%,#0D5F92);box-shadow:0 20px 50px rgb(8 77 162/.16);border:1px solid rgb(212 175 103/.45)}
+.vbox iframe,.vbox .vplay{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{display:grid;place-items:center;padding:0;cursor:pointer;background:#0B4F73;color:#fff;font:inherit}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s,opacity .3s;opacity:.92}
+.vplay:hover img{transform:scale(1.03);opacity:1}
+.vplay .pb{position:relative;display:grid;place-items:center;width:clamp(64px,9vw,88px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#F0D89A,var(--gold) 55%,#C79B4B);box-shadow:0 10px 30px rgb(0 20 42/.35);transition:transform .25s}
+.vplay:hover .pb{transform:scale(1.08)}
+.vplay .pb svg{width:38%;height:38%;margin-inline-start:6%;fill:#1d2a33}
+.vplay .vl{position:absolute;inset-inline-start:18px;bottom:16px;padding:6px 14px;border-radius:999px;background:rgb(0 20 42/.6);font-weight:600;font-size:14px}
+.vsoon{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#E9F6F8;text-align:center;padding:20px}
+.vsoon img{width:min(120px,22%);height:auto;filter:drop-shadow(0 0 14px rgb(255 255 255/.3))}
+.vsoon b{font-size:clamp(17px,2vw,21px)}
+@media(max-width:600px){.vbox{border-radius:16px}}
+</style>
 <section class="band hub" id="products">
  <div class="wrap">
   <div class="top reveal"><div><p class="kicker" data-i18n="hub_k">EDUNILIA PRODUCT HUB</p><h2 data-i18n="hub_t">One family of products, one identity</h2></div><p data-i18n="hub_d"></p></div>
@@ -208,6 +232,7 @@
 <script src="products/catalog.js"></script>
 <script src="components/shell.js?v=site-imp-2"></script>
 <script src="components/home.js"></script>
+<script src="components/video.js"></script>
 <script src="components/assistant-faq.js"></script>
 <script src="components/market-data.js?v=2"></script>
 <script src="components/assistant.js?v=2"></script>

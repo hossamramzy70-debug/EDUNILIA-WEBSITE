@@ -5,17 +5,10 @@ const copy={
  en:{hero:'Digital solutions, made for you.',lead:'Explore education tools, websites, business software and creative services. Tell us what you need and request a tailored quote.',browse:'Explore services',catalog:'Digital services',search:'Search services',filter:'Filter by category',all:'All',education:'Education',software:'Software',creative:'Creative',price:'Quote on request',select:'Request quote',none:'No matching services.',count:'services',request:'Request your project',requestLead:'Choose a service and describe your requirements. We’ll open WhatsApp with your prepared message; you review and send it yourself.',priceNote:'Each request is reviewed before a price, scope and delivery time are confirmed. No online payment is collected here.',service:'Service',choose:'Select a service',name:'Your name',org:'Organization (optional)',details:'What do you need?',detailPh:'Describe the deliverable, requirements and preferred deadline.',privacy:'Do not include student records, passwords or other sensitive information. Your details are not stored by this page.',send:'Open WhatsApp to send request',error:'The approved contact channel is currently unavailable.',greeting:'Hello EDUNILIA, I would like to request a quote.',other:'Custom request'},
  ar:{hero:'حلول رقمية مصممة خصيصًا لك',lead:'اكتشف خدمات التعليم وتطوير المواقع والأنظمة الذكية والتصميم. اختر ما تحتاجه واطلب عرض سعر مناسبًا لمشروعك.',browse:'استعرض الخدمات',catalog:'الخدمات الرقمية',search:'ابحث عن خدمة',filter:'التصفية حسب القسم',all:'الكل',education:'التعليم',software:'البرمجة',creative:'التصميم والمحتوى',price:'السعر عند الطلب',select:'اطلب عرض سعر',none:'لا توجد خدمات مطابقة.',count:'خدمة',request:'اطلب تنفيذ مشروعك',requestLead:'اختر الخدمة ووضّح احتياجاتك. سنفتح واتساب برسالة جاهزة لتراجعها وترسلها بنفسك.',priceNote:'تُراجع الطلبات قبل تأكيد السعر ونطاق العمل ومدة التنفيذ. لا يتم تحصيل مدفوعات أونلاين من هذه الصفحة.',service:'الخدمة',choose:'اختر الخدمة',name:'اسمك',org:'الجهة / المؤسسة (اختياري)',details:'تفاصيل المطلوب',detailPh:'وضّح المطلوب ومواصفاته والموعد المناسب للتسليم.',privacy:'لا تكتب بيانات الطلاب أو كلمات المرور أو أي بيانات حساسة. لا تخزّن هذه الصفحة تفاصيل طلبك.',send:'فتح واتساب لإرسال الطلب',error:'قناة التواصل المعتمدة غير متاحة حاليًا.',greeting:'مرحبًا إيدونيليا، أريد طلب عرض سعر.',other:'طلب مخصص'}
 };
-const catalog=[
- {id:'sheets',cat:'education',icon:'bars',ar:['ملفات Excel للمعلمين','جداول متابعة وتقييمات وتقارير وسجلات قابلة للتعديل حسب طبيعة العمل.'],en:['Excel tools for teachers','Custom editable trackers, assessments, reports and records.']},
- {id:'school',cat:'education',icon:'cap',ar:['أنظمة الإدارة المدرسية','حلول شؤون الطلاب والحضور والغياب والكنترول للمدارس والمؤسسات.'],en:['School management systems','Student affairs, attendance and examination workflows for schools.']},
- {id:'documents',cat:'education',icon:'book',ar:['قوالب ومستندات تعليمية','نماذج ومذكرات وأوراق عمل أصلية حسب احتياج المعلم أو المؤسسة.'],en:['Educational document templates','Original forms, workbooks and documents tailored to educators.']},
- {id:'web',cat:'software',icon:'globe',ar:['تصميم المواقع الإلكترونية','مواقع تعريفية للشركات والمدارس وصفحات خدمات متوافقة مع الهاتف.'],en:['Website design','Responsive business and school websites and service pages.']},
- {id:'business',cat:'software',icon:'code',ar:['تطوير تطبيقات الأعمال','أنظمة رقمية لإدارة العمل والتقارير والطلبات حسب متطلبات المشروع.'],en:['Business applications','Custom workflows, dashboards, reports and request management.']},
- {id:'social',cat:'creative',icon:'layers',ar:['تصميم الإعلانات','تصاميم رقمية للإعلانات والمنشورات والعروض التسويقية.'],en:['Advertising design','Digital advertising, social posts and promotional designs.']},
- {id:'brand',cat:'creative',icon:'bulb',ar:['تصميم الهوية البصرية','شعارات أصلية وعناصر هوية للأنشطة والشركات الجديدة.'],en:['Brand identity','Original logos and identity assets for businesses.']},
- {id:'video',cat:'creative',icon:'chip',ar:['فيديوهات إعلانية وتعليمية','طلب إنتاج فيديو تعريفي أو تعليمي وفق السيناريو والأصول المتاحة.'],en:['Promotional and educational video','Request a video based on an agreed script and available assets.']}
-];
+const catalog=window.EDU_MARKET_CATALOG || [];
 let active='all';
+let initialService='';
+try { const candidate=new URLSearchParams(location.search).get('service'); if(catalog.some(x=>x.id===candidate)) initialService=candidate; } catch(e) {}
 const L=()=>copy[E.lang]||copy.en;
 const words=s=>String(s||'').toLocaleLowerCase().normalize('NFKC').trim();
 function drawCatalog(){
@@ -30,7 +23,7 @@ function render(){
  for(const n of document.querySelectorAll('[data-m]'))n.textContent=l[n.dataset.m]||'';
  for(const n of document.querySelectorAll('[data-m-ph]'))n.placeholder=l[n.dataset.mPh]||'';
  for(const n of document.querySelectorAll('[data-m-label]'))n.setAttribute('aria-label',l[n.dataset.mLabel]||'');
- const sel=$('market-service'), previous=sel.value;
+ const sel=$('market-service'), previous=sel.value||initialService; initialService='';
  sel.innerHTML='<option value="">'+E.esc(l.choose)+'</option>'+catalog.map(x=>'<option value="'+x.id+'">'+E.esc(x[lang][0])+'</option>').join('')+'<option value="other">'+E.esc(l.other)+'</option>';
  if([...sel.options].some(o=>o.value===previous))sel.value=previous;
  $('market-error').hidden=true;

@@ -27,7 +27,7 @@ document.querySelector('.skip').addEventListener('click', e => { const m = docum
   e.preventDefault(); if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.scrollIntoView(); m.focus({ preventScroll: true }); });
 
 document.body.insertAdjacentHTML('beforeend', `<footer class="ft" id="contact"><div class="wrap">
- <div>${brand}<p data-i18n="foot_d"></p><p data-i18n="foot_contact"></p></div>
+ <div>${brand}<p data-i18n="foot_d"></p><p><a class="ft-wa" href="https://wa.me/201141480402" target="_blank" rel="noopener"><span data-i18n="foot_wa"></span> <bdi dir="ltr">+20 114 148 0402</bdi></a></p></div>
  <ul><li><a href="schools.html" data-i18n="nav_solutions"></a></li><li><a href="sector.html" data-i18n="nav_sectors"></a></li><li><a href="index.html#products" data-i18n="nav_products"></a></li><li><a href="downloads.html" data-i18n="nav_downloads"></a></li><li><a href="market.html" data-i18n="nav_market"></a></li></ul>
  <ul><li><a href="plans.html" data-i18n="nav_plans"></a></li><li><a href="index.html#about" data-i18n="nav_about"></a></li><li><a href="brand.html" data-i18n="nav_brand"></a></li><li><a href="#contact" data-demo data-i18n="b_demo"></a></li></ul>
  <small><span>© 2026 <span data-i18n="rights"></span></span><span data-i18n="preview"></span></small></div></footer>

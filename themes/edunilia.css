@@ -15,6 +15,9 @@ a{color:inherit}
 .gold{background:linear-gradient(180deg,#F0D89A,var(--gold) 55%,#C79B4B);color:#1d2a33;box-shadow:0 6px 18px rgb(212 175 103/.35),inset 0 1px 0 rgb(255 255 255/.6)}
 .gold:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgb(212 175 103/.5),inset 0 1px 0 rgb(255 255 255/.6)}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--sapph);color:#fff;font-weight:700;font-size:15px;text-decoration:none;transform:translateY(-150%)}
+.skip:focus,.skip:focus-visible{transform:none;outline:3px solid var(--gold);outline-offset:3px}
+#main-content:focus{outline:none}
 .kicker{font-weight:700;letter-spacing:.08em;color:var(--teal);font-size:14px;margin:0 0 6px}
 h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 12px;color:var(--ink);text-wrap:balance}
 [dir=rtl] .arrow{transform:scaleX(-1)}
@@ -49,13 +52,14 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 12px;color:var(--
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ft a{text-decoration:none;color:#E8F4F8}.ft a:hover{color:var(--gold2)}
 .ft small{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:18px;border-top:1px solid rgb(255 255 255/.12);color:#8FB2C2;font-size:13px}
 @media(max-width:700px){.ft .wrap{grid-template-columns:1fr}}
+@media(max-width:700px){.lang{min-height:44px;min-width:44px}.ft ul{gap:2px}.ft ul a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
 dialog{width:min(560px,calc(100% - 24px));border:0;border-radius:22px;padding:0;box-shadow:0 30px 80px rgb(0 30 60/.35);color:var(--ink)}
 dialog::backdrop{background:rgb(6 30 48/.55);backdrop-filter:blur(3px)}
 dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px}
 dialog h3{grid-column:1/-1;margin:0;font-size:24px}dialog .d{grid-column:1/-1;margin:-6px 0 4px;color:var(--mute)}
 dialog label{display:grid;gap:5px;font-size:14px;font-weight:600}
 dialog .w{grid-column:1/-1}
-dialog input,dialog select,dialog textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font:16px inherit;font-family:inherit;color:var(--ink);background:#fff}
+dialog input,dialog select,dialog textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
 dialog textarea{min-height:90px;resize:vertical}
 .note{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:12px;background:#FFF7E3;color:#6B5014;font-size:13.5px}
 .st{grid-column:1/-1;margin:0;min-height:1.4em;font-weight:600;color:#087A70}
@@ -69,7 +73,7 @@ dialog .acts{grid-column:1/-1}
 .card{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .field{display:grid;gap:5px;font-size:14px;font-weight:600}
-.field input,.field select,.field textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font:16px inherit;font-family:inherit;color:var(--ink);background:#fff}
+.field input,.field select,.field textarea{min-height:46px;padding:10px 12px;border-radius:12px;border:1.5px solid #C9DCE6;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
 
 /* Keep the extra Market link within the existing desktop header. */
 @media(min-width:1421px){.hd .nav{gap:0}.hd .nav a{font-size:14px;padding-inline:7px}.hd .gold{padding-inline:16px}.hd .wrap{gap:14px}}

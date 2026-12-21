@@ -21,6 +21,10 @@ document.body.insertAdjacentHTML('afterbegin', `<header class="hd"><div class="w
  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-label="menu">${ico('menu', '')}</button>
  <nav class="nav" id="nav">${NAV.map(([h, k, p]) => `<a href="${h}" data-i18n="${k}"${p === page ? ' aria-current="page"' : ''}></a>`).join('')}
  <button class="lang" id="lang" type="button"></button><button class="btn gold" type="button" data-demo data-i18n="cta_start"></button></nav></div></header>`);
+document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main-content" data-i18n="skip"></a>`);
+/* skip link: move focus without touching location.hash (sector.html redraws and scrolls on hashchange); href stays for no-JS */
+document.querySelector('.skip').addEventListener('click', e => { const m = document.getElementById('main-content'); if (!m) return;
+  e.preventDefault(); if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.scrollIntoView(); m.focus({ preventScroll: true }); });
 
 document.body.insertAdjacentHTML('beforeend', `<footer class="ft" id="contact"><div class="wrap">
  <div>${brand}<p data-i18n="foot_d"></p><p data-i18n="foot_contact"></p></div>

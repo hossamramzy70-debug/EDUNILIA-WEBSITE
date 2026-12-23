@@ -62,7 +62,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html sector.html schools.html plans.html downloads.html brand.html market.html .nojekyll themes components localization products logos branding icons _site/
+          cp -r index.html sector.html schools.html plans.html downloads.html brand.html market.html .nojekyll themes components localization products logos branding icons media _site/
           mkdir -p _site/downloads
           cp apk/KEDU-V50.apk _site/downloads/KEDU-V50.apk
           cp win/KEDU-V50-Setup.exe _site/downloads/KEDU-V50-Setup.exe
@@ -71,7 +71,7 @@ jobs:
           cp s/fdawood-logo.webp _site/s/fdawood-logo.webp
           cp apk/KEDU-FDAWOOD.apk _site/downloads/fdawood/KEDU-FDAWOOD.apk
           cp win/KEDU-FDAWOOD-Setup.exe _site/downloads/fdawood/KEDU-FDAWOOD-Setup.exe
-          ls -la _site/downloads
+          ls -la _site/downloads _site/media
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:

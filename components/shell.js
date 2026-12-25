@@ -29,7 +29,7 @@ document.querySelector('.skip').addEventListener('click', e => { const m = docum
 document.body.insertAdjacentHTML('beforeend', `<footer class="ft" id="contact"><div class="wrap">
  <div>${brand}<p data-i18n="foot_d"></p><p data-i18n="foot_contact"></p></div>
  <ul><li><a href="schools.html" data-i18n="nav_solutions"></a></li><li><a href="sector.html" data-i18n="nav_sectors"></a></li><li><a href="index.html#products" data-i18n="nav_products"></a></li><li><a href="downloads.html" data-i18n="nav_downloads"></a></li><li><a href="market.html" data-i18n="nav_market"></a></li></ul>
- <ul><li><a href="plans.html" data-i18n="nav_plans"></a></li><li><a href="index.html#about" data-i18n="nav_about"></a></li><li><a href="brand.html" data-i18n="nav_brand"></a></li><li><a href="#contact" data-demo data-i18n="b_demo"></a></li></ul>
+ <ul><li><a href="plans.html" data-i18n="nav_plans"></a></li><li><a href="index.html#about" data-i18n="nav_about"></a></li><li><a href="brand.html" data-i18n="nav_brand"></a></li><li><a href="#contact" data-demo data-i18n="b_demo"></a></li><li><a href="https://youtube.com/@edunilia.technology" target="_blank" rel="noopener noreferrer" aria-label="EDUNILIA Technology on YouTube — قناة إيدونيليا على يوتيوب">YouTube</a></li></ul>
  <small><span>© 2026 <span data-i18n="rights"></span></span><span data-i18n="preview"></span></small></div></footer>
 <dialog id="demo" aria-labelledby="demoT"><form id="demoF" novalidate>
  <h3 id="demoT" data-i18n="demo_t"></h3><p class="d" data-i18n="demo_d"></p>

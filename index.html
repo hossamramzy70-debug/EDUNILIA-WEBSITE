@@ -19,7 +19,7 @@
 <link rel="icon" href="logos/edunilia-mark.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="themes/edunilia.css?v=site-imp-2">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Cairo:wght@400;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 </head>
 <body data-page="home">
 
@@ -105,69 +105,77 @@
 
 <!-- ================= NEW YEAR 2027 GREETING (hides itself after 15 Jan 2027, see components/season.js) ================= -->
 <style>
-.ny{position:relative;overflow:hidden;padding:clamp(70px,8vw,110px) 0 clamp(56px,7vw,90px);color:var(--ink);
- background:radial-gradient(45% 60% at 80% 30%,rgb(233 207 143/.35),transparent 70%),radial-gradient(40% 55% at 10% 80%,rgb(12 179 167/.14),transparent 70%),linear-gradient(180deg,#fff 0%,#F2F9FC 40%,#E4F1F7 100%)}
+.ny{position:relative;overflow:hidden;isolation:isolate;padding:clamp(80px,8vw,112px) 0 clamp(64px,7vw,96px);color:#FFF4DC;
+ background:radial-gradient(42% 60% at 74% 46%,rgb(212 175 103/.28),transparent 70%),radial-gradient(60% 80% at 74% 50%,#7A1020 0%,transparent 72%),radial-gradient(50% 70% at 8% 0%,rgb(160 20 40/.5),transparent 70%),linear-gradient(160deg,#3A0710 0%,#22040A 48%,#120208 100%)}
 .ny[hidden]{display:none}
+body:has(.ny:not([hidden])) .hero .waves path[fill="#fff"]{fill:#3A0710}
+.ny::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,#B88A3B 15%,#FFE7A8 50%,#B88A3B 85%,transparent);z-index:3}
 .ny canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.ny .lights{position:absolute;inset:0 0 auto;height:64px;z-index:1;pointer-events:none}
+.ny .lights{position:absolute;inset:0 0 auto;height:64px;z-index:2;pointer-events:none}
 .ny .lights svg{position:absolute;inset:0;width:100%;height:30px}
-.ny .lights path{fill:none;stroke:#2B3F4E;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.ny .lights path{fill:none;stroke:#C9A25A;stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.8}
 .ny .bulbs{position:absolute;inset:6px 0 auto;display:flex;justify-content:space-around;margin:0;padding:0 1%;list-style:none}
-.ny .bulbs li{width:11px;height:17px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 12px 3px var(--c);position:relative;animation:glow 1.6s ease-in-out infinite;animation-delay:var(--dl)}
-.ny .bulbs li::before{content:"";position:absolute;top:-5px;left:2px;width:7px;height:6px;border-radius:2px;background:#2B3F4E}
+.ny .bulbs li{width:11px;height:17px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 14px 4px var(--c);position:relative;animation:glow 1.6s ease-in-out infinite;animation-delay:var(--dl)}
+.ny .bulbs li::before{content:"";position:absolute;top:-5px;left:2px;width:7px;height:6px;border-radius:2px;background:#C9A25A}
 .ny .bulbs li:nth-child(odd){margin-top:9px}
-.ny .bulbs li:nth-child(4n+1){--c:#E9CF8F;--dl:0s}.ny .bulbs li:nth-child(4n+2){--c:#E5484D;--dl:.4s}.ny .bulbs li:nth-child(4n+3){--c:#22C3B5;--dl:.8s}.ny .bulbs li:nth-child(4n+4){--c:#3B82F6;--dl:1.2s}
+.ny .bulbs li:nth-child(3n+1){--c:#FFD97A;--dl:0s}.ny .bulbs li:nth-child(3n+2){--c:#FF4D5A;--dl:.5s}.ny .bulbs li:nth-child(3n+3){--c:#FFF6E0;--dl:1s}
 @keyframes glow{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
 @media(max-width:700px){.ny .bulbs li:nth-child(n+15){display:none}}
-.ny .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,60px);align-items:center}
-.ny .kicker{color:#B3261E;display:flex;align-items:center;gap:8px}
-.ny .kicker .ico{width:20px;height:20px;color:#B3261E}
-.ny .merry{margin:0;font:italic 700 clamp(22px,2.6vw,30px)/1.2 Montserrat,sans-serif;color:#0F7A5C}
-[dir=rtl] .ny .merry{font:700 clamp(24px,2.8vw,32px)/1.3 Cairo,sans-serif}
-.ny h2{margin:6px 0 0;font-size:clamp(30px,4vw,48px)}
-.ny .year{display:flex;gap:.04em;margin:4px 0 6px;font:800 clamp(78px,12vw,156px)/1 Montserrat,sans-serif;letter-spacing:-.02em;direction:ltr;justify-content:flex-start}
-[dir=rtl] .ny .year{justify-content:flex-end}
-.ny .year span{background:linear-gradient(100deg,#9C7428 0%,#E9CF8F 22%,#FFF4D2 34%,#D4AF67 48%,#B88A3B 62%,#F3D99C 80%,#A97F33 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgb(184 138 59/.35));animation:shine 5s linear infinite,pop .8s backwards;animation-delay:0s,calc(var(--i)*.12s)}
-@keyframes shine{to{background-position:-220% 0}}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.8)}}
-.ny .d{margin:0 0 22px;color:var(--mute);font-size:17px;max-width:34em}
-.ny .cd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 24px}
-.ny .cd>b{font-size:15px;color:var(--sapph)}
+.ny .hang{position:absolute;top:0;z-index:2;pointer-events:none;width:clamp(70px,9vw,120px);transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+.ny .hang.l{inset-inline-start:calc(50% - 60px)}.ny .hang.r{inset-inline-end:2%;animation-delay:-2s}
+@keyframes swing{50%{transform:rotate(4deg)}}
+@media(max-width:900px){.ny .hang{display:none}}
+.ny .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ny .kicker{color:#F3D99C;display:flex;align-items:center;gap:8px}
+.ny .kicker svg{width:18px;height:18px;fill:#F3D99C}
+.ny .merry{margin:0;font:700 clamp(26px,3vw,36px)/1.25 "Cinzel Decorative",Georgia,serif;color:#FF6B74;text-shadow:0 0 18px rgb(255 60 80/.45)}
+[dir=rtl] .ny .merry{font:700 clamp(30px,3.4vw,42px)/1.4 "Aref Ruqaa",Cairo,serif}
+.ny h2{margin:4px 0 14px;color:#fff;font-size:clamp(32px,4.2vw,52px);background:linear-gradient(180deg,#FFFFFF,#FFE7B0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ny .d{margin:0 0 24px;color:#F2D9C8;font-size:17px;max-width:32em}
+.ny .cd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 26px}
+.ny .cd>b{font-size:15px;color:#F3D99C}
 .ny .cd ol{display:flex;gap:8px;margin:0;padding:0;list-style:none;direction:ltr}
 [dir=rtl] .ny .cd ol{flex-direction:row-reverse}
-.ny .cd li{display:grid;justify-items:center;min-width:64px;padding:8px 6px 6px;border-radius:14px;background:linear-gradient(160deg,#0B4F73,#084DA2);color:#fff;box-shadow:0 8px 20px rgb(8 77 162/.22),inset 0 1px 0 rgb(255 255 255/.18)}
+.ny .cd li{display:grid;justify-items:center;min-width:66px;padding:8px 6px 6px;border-radius:14px;color:#fff;background:linear-gradient(170deg,#E0313F,#8E0E1C);border:1.5px solid #E1BB69;box-shadow:0 10px 24px rgb(0 0 0/.35),0 0 18px rgb(225 49 63/.35),inset 0 1px 0 rgb(255 255 255/.25)}
 .ny .cd li b{font:800 24px/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
-.ny .cd li span{font-size:12px;color:#CFE6EE}
-.ny .cd .here{font:800 22px Cairo,Montserrat,sans-serif;color:#0F7A5C}
+.ny .cd li span{font-size:12px;color:#FFE3C2}
+.ny .cd .here{font:800 24px Cairo,Montserrat,sans-serif;color:#FFE7A8;text-shadow:0 0 16px rgb(255 215 120/.6)}
 .ny .acts{display:flex;flex-wrap:wrap;gap:10px}
-.ny .btn.red{background:linear-gradient(180deg,#E5484D,#B3261E);color:#fff;box-shadow:0 6px 18px rgb(179 38 30/.3)}
-.ny .btn.red:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(179 38 30/.4)}
-.ny .sig{margin:18px 0 0;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
-.ny .sig img{width:42px;height:auto}
-.ny .art{position:relative;justify-self:center;width:min(100%,440px)}
-.ny .art::before{content:"";position:absolute;inset:8% 6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 236 180/.85),rgb(233 207 143/.25) 55%,transparent);filter:blur(6px)}
-.ny .art svg{position:relative;width:100%;height:auto;overflow:visible}
-.ny .orn{animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--dl,0s);transform-box:fill-box;transform-origin:center}
-@keyframes twinkle{50%{opacity:.55;transform:scale(.82)}}
-.ny .star{transform-box:fill-box;transform-origin:center;animation:spin 9s ease-in-out infinite}
-@keyframes spin{50%{transform:rotate(10deg) scale(1.08)}}
-.ny .ground{position:absolute;inset:auto 0 0;height:70px;z-index:1;pointer-events:none}
-.ny .ground svg{width:100%;height:100%;display:block}
-@media(max-width:900px){.ny .wrap{grid-template-columns:1fr;text-align:start}.ny .art{order:-1;width:min(78%,330px)}}
+.ny .btn.red{background:linear-gradient(180deg,#F0444F,#B3141F);color:#fff;border:1.5px solid #E9CF8F;box-shadow:0 8px 22px rgb(179 20 31/.45)}
+.ny .btn.red:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgb(179 20 31/.6)}
+.ny .btn.gl{background:rgb(255 255 255/.06);color:#FFE7A8;border:1.5px solid #D4AF67}
+.ny .btn.gl:hover{background:rgb(212 175 103/.16);transform:translateY(-2px)}
+.ny .sig{margin:20px 0 0;font-weight:700;color:#FFE7B0;display:flex;align-items:center;gap:10px}
+.ny .sig img{width:42px;height:auto;filter:drop-shadow(0 0 8px rgb(255 255 255/.25))}
+.ny .art{position:relative;justify-self:center;width:min(100%,560px)}
+.ny .art svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 24px 40px rgb(0 0 0/.55))}
+.ny .yr{font:900 150px "Cinzel Decorative","Cinzel",Georgia,"Times New Roman",serif}
+.ny .rib{font:700 34px "Cinzel Decorative","Cinzel",Georgia,serif;letter-spacing:2px}
+[dir=rtl] .ny .rib{font:700 40px "Aref Ruqaa",Cairo,serif;letter-spacing:0}
+.ny .spk{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.45)}}
+.ny .fw{transform-box:fill-box;transform-origin:center;animation:burst 3.2s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes burst{0%{opacity:0;transform:scale(.2)}15%{opacity:1}70%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+.ny .halo{transform-box:fill-box;transform-origin:center;animation:halo 6s ease-in-out infinite}
+@keyframes halo{50%{opacity:.6;transform:scale(1.04)}}
+.ny .ring-spin{transform-origin:300px 300px;animation:rot 90s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media(max-width:900px){.ny .wrap{grid-template-columns:1fr;text-align:start}.ny .art{order:-1;width:min(92%,420px)}}
 @media(max-width:600px){.ny .acts .btn{width:100%;justify-content:center}.ny .cd li{min-width:58px}}
 </style>
 <section class="ny" id="new-year" data-until="2027-01-15T00:00:00+02:00" data-target="2027-01-01T00:00:00+02:00" aria-labelledby="ny-t">
- <canvas class="snow" data-snow="soft" aria-hidden="true"></canvas>
+ <canvas class="snow" aria-hidden="true"></canvas>
  <div class="lights" aria-hidden="true">
   <svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 4 Q4.2 16 8.3 4 T16.6 4 T25 4 T33.3 4 T41.6 4 T50 4 T58.3 4 T66.6 4 T75 4 T83.3 4 T91.6 4 T100 4"/></svg>
   <ul class="bulbs"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
  </div>
+ <svg class="hang l" viewBox="0 0 120 260" aria-hidden="true"><use href="#ny-hang" width="120" height="260"/></svg>
+ <svg class="hang r" viewBox="0 0 120 260" aria-hidden="true"><use href="#ny-hang" width="120" height="260"/></svg>
  <div class="wrap">
   <div class="copy reveal">
-   <p class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><span data-i18n="ny_k">SEASON'S GREETINGS FROM EDUNILIA</span></p>
+   <p class="kicker"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/></svg><span data-i18n="ny_k">SEASON'S GREETINGS FROM EDUNILIA</span></p>
    <p class="merry" data-i18n="ny_merry">Merry Christmas</p>
-   <h2 id="ny-t" data-i18n="ny_t">Happy New Year</h2>
-   <div class="year" aria-label="2027"><span style="--i:0">2</span><span style="--i:1">0</span><span style="--i:2">2</span><span style="--i:3">7</span></div>
+   <h2 id="ny-t" data-i18n="ny_t">Happy New Year 2027</h2>
    <p class="d" data-i18n="ny_d"></p>
    <div class="cd" id="ny-cd" aria-live="off">
     <b data-i18n="ny_cd">Countdown to 2027</b>
@@ -181,46 +189,111 @@
    </div>
    <div class="acts">
     <a class="btn red" href="#products"><span data-i18n="ny_b1">Start 2027 with our products</span><svg class="ico arrow"><use href="icons/sprite.svg#i-arrow"/></svg></a>
-    <a class="btn line" href="https://wa.me/201141480402" target="_blank" rel="noopener" data-i18n="ny_b2">Send us your wishes</a>
+    <a class="btn gl" href="https://wa.me/201141480402" target="_blank" rel="noopener" data-i18n="ny_b2">Send us your wishes</a>
    </div>
    <p class="sig"><img src="logos/edunilia-mark.webp" alt="" width="540" height="382" loading="lazy" decoding="async"><span data-i18n="ny_sig">The EDUNILIA Technology team</span></p>
   </div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 400 460">
+  <div class="art" role="img" aria-label="2027">
+   <svg viewBox="0 0 600 600" aria-hidden="true">
     <defs>
-     <linearGradient id="ny-tree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FA88E"/><stop offset=".55" stop-color="#0F7A5C"/><stop offset="1" stop-color="#0A5A48"/></linearGradient>
-     <linearGradient id="ny-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C6"/><stop offset=".5" stop-color="#E1BB69"/><stop offset="1" stop-color="#B88A3B"/></linearGradient>
-     <radialGradient id="ny-starglow"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient>
+     <linearGradient id="ny-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".28" stop-color="#F2CF7E"/><stop offset=".52" stop-color="#B9832E"/><stop offset=".7" stop-color="#F7DC93"/><stop offset="1" stop-color="#8E5F1C"/></linearGradient>
+     <linearGradient id="ny-gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C6"/><stop offset=".45" stop-color="#E1BB69"/><stop offset=".7" stop-color="#A87A2E"/><stop offset="1" stop-color="#F5D98F"/></linearGradient>
+     <linearGradient id="ny-num" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#C08A33"/><stop offset=".35" stop-color="#F4D58A"/><stop offset=".45" stop-color="#FFF9E2"/><stop offset=".55" stop-color="#F4D58A"/><stop offset="1" stop-color="#B07A26"/><animateTransform attributeName="gradientTransform" type="translate" values="-600 0;600 0" dur="5s" repeatCount="indefinite"/></linearGradient>
+     <linearGradient id="ny-numv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4CF"/><stop offset=".48" stop-color="#E6BD62"/><stop offset=".52" stop-color="#B3802D"/><stop offset="1" stop-color="#F0CC7A"/></linearGradient>
+     <linearGradient id="ny-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F04050"/><stop offset=".5" stop-color="#C0182A"/><stop offset="1" stop-color="#7E0A16"/></linearGradient>
+     <linearGradient id="ny-red2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8101F"/><stop offset="1" stop-color="#5E0610"/></linearGradient>
+     <radialGradient id="ny-disc" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#8E1424"/><stop offset=".65" stop-color="#4A0812"/><stop offset="1" stop-color="#26040A"/></radialGradient>
+     <radialGradient id="ny-glow"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset=".6" stop-color="#E1BB69" stop-opacity=".15"/><stop offset="1" stop-color="#E1BB69" stop-opacity="0"/></radialGradient>
+     <pattern id="ny-pat" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 2 L24 13 L13 24 L2 13Z" fill="none" stroke="#E1BB69" stroke-width=".8" opacity=".35"/><circle cx="13" cy="13" r="1.4" fill="#E1BB69" opacity=".5"/></pattern>
+     <filter id="ny-bevel" x="-10%" y="-20%" width="120%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="5" specularConstant=".9" specularExponent="24" lighting-color="#FFFBEA" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".85" k4="0" result="lit"/>
+      <feDropShadow in="lit" dx="0" dy="5" stdDeviation="4" flood-color="#1A0204" flood-opacity=".7"/>
+     </filter>
+     <path id="ny-spark" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z"/>
+     <g id="ny-scroll">
+      <path d="M8 -2 C18 -36 46 -50 74 -36 C52 -30 32 -22 8 -2Z" fill="url(#ny-gs)" stroke="#6E4512" stroke-width="1.2"/>
+      <path d="M0 8 C10 -24 52 -36 68 -10 C80 10 62 32 44 25 C32 20 34 5 47 7" fill="none" stroke="#6E4512" stroke-width="10" stroke-linecap="round"/>
+      <path d="M0 8 C10 -24 52 -36 68 -10 C80 10 62 32 44 25 C32 20 34 5 47 7" fill="none" stroke="url(#ny-gs)" stroke-width="6.5" stroke-linecap="round"/>
+      <circle cx="47" cy="7" r="4.5" fill="#FFE7A8" stroke="#6E4512" stroke-width="1.2"/>
+      <path d="M26 -14 C34 -22 46 -24 54 -18" fill="none" stroke="#FFF6D6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+     </g>
+     <g id="ny-fleur">
+      <path d="M0 -78 C18 -56 20 -30 0 -6 C-20 -30 -18 -56 0 -78Z" fill="url(#ny-gs)" stroke="#6E4512" stroke-width="1.5"/>
+      <path d="M0 -66 C8 -52 8 -34 0 -18" fill="none" stroke="#FFF6D6" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+      <path d="M-4 -14 C-30 -20 -48 -46 -34 -62 C-24 -72 -10 -62 -18 -52" fill="none" stroke="#6E4512" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-4 -14 C-30 -20 -48 -46 -34 -62 C-24 -72 -10 -62 -18 -52" fill="none" stroke="url(#ny-gs)" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M4 -14 C30 -20 48 -46 34 -62 C24 -72 10 -62 18 -52" fill="none" stroke="#6E4512" stroke-width="9" stroke-linecap="round"/>
+      <path d="M4 -14 C30 -20 48 -46 34 -62 C24 -72 10 -62 18 -52" fill="none" stroke="url(#ny-gs)" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="-22" y="-14" width="44" height="10" rx="5" fill="url(#ny-gs)" stroke="#6E4512" stroke-width="1.5"/>
+      <circle cx="0" cy="-90" r="6" fill="#E0313F" stroke="#F5D98F" stroke-width="2"/>
+     </g>
+     <g id="ny-burst" stroke="#FFE7A8" stroke-width="2.2" stroke-linecap="round">
+      <path d="M0 -14V-46M0 14V46M-14 0H-46M14 0H46M10 -10L32 -32M-10 -10L-32 -32M10 10L32 32M-10 10L-32 32M5 -13L17 -42M-5 -13L-17 -42M5 13L17 42M-5 13L-17 42M13 5L42 17M13 -5L42 -17M-13 5L-42 17M-13 -5L-42 -17"/>
+      <circle r="3" fill="#FFF6D6" stroke="none"/>
+     </g>
+     <symbol id="ny-hang" viewBox="0 0 120 260"><path d="M30 0V150M86 0V96" stroke="#C9A25A" stroke-width="1.6"/><g><circle cx="30" cy="176" r="26" fill="url(#ny-red)" stroke="#E1BB69" stroke-width="2"/><rect x="22" y="146" width="16" height="10" rx="2" fill="url(#ny-gs)"/><path d="M8 170 Q30 160 52 170" fill="none" stroke="#F5D98F" stroke-width="2.4"/><circle cx="21" cy="166" r="6" fill="#fff" opacity=".35"/></g><g><circle cx="86" cy="116" r="18" fill="url(#ny-gs)" stroke="#8E5F1C" stroke-width="1.5"/><rect x="80" y="92" width="12" height="8" rx="2" fill="#C9A25A"/><circle cx="80" cy="110" r="4.5" fill="#fff" opacity=".5"/></g></symbol>
     </defs>
-    <ellipse cx="200" cy="420" rx="150" ry="18" fill="#C9E2EC" opacity=".8"/>
-    <rect x="184" y="360" width="32" height="46" rx="5" fill="#7A4E2D"/>
-    <path fill="url(#ny-tree)" d="M200 240 L330 370 Q200 392 70 370Z"/>
-    <path fill="url(#ny-tree)" d="M200 160 L300 290 Q200 310 100 290Z"/>
-    <path fill="url(#ny-tree)" d="M200 86 L268 206 Q200 224 132 206Z"/>
-    <path fill="#fff" opacity=".85" d="M70 370 Q200 392 330 370 Q312 380 290 377 Q270 386 250 380 Q228 390 205 382 Q182 391 160 381 Q138 388 118 378 Q96 384 70 370Z"/>
-    <path fill="#fff" opacity=".8" d="M100 290 Q200 310 300 290 Q284 300 262 296 Q240 306 218 299 Q196 308 176 299 Q152 306 132 297 Q114 302 100 290Z"/>
-    <path fill="#fff" opacity=".8" d="M132 206 Q200 224 268 206 Q254 216 236 212 Q216 222 198 214 Q178 222 160 213 Q144 218 132 206Z"/>
-    <path fill="none" stroke="url(#ny-gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9" d="M150 196 Q205 222 252 182 M118 276 Q200 312 282 262 M92 356 Q200 392 316 342"/>
-    <g class="orn" style="--dl:0s"><circle cx="172" cy="182" r="9" fill="#E5484D"/><circle cx="169" cy="179" r="2.5" fill="#fff" opacity=".7"/></g>
-    <g class="orn" style="--dl:.6s"><circle cx="232" cy="190" r="8" fill="url(#ny-gold)"/></g>
-    <g class="orn" style="--dl:1.2s"><circle cx="140" cy="268" r="10" fill="#3B82F6"/><circle cx="137" cy="265" r="3" fill="#fff" opacity=".7"/></g>
-    <g class="orn" style="--dl:.3s"><circle cx="205" cy="282" r="10" fill="url(#ny-gold)"/></g>
-    <g class="orn" style="--dl:.9s"><circle cx="262" cy="266" r="9" fill="#E5484D"/><circle cx="259" cy="263" r="2.5" fill="#fff" opacity=".7"/></g>
-    <g class="orn" style="--dl:1.5s"><circle cx="112" cy="350" r="10" fill="url(#ny-gold)"/></g>
-    <g class="orn" style="--dl:.45s"><circle cx="176" cy="362" r="11" fill="#E5484D"/><circle cx="172" cy="358" r="3" fill="#fff" opacity=".7"/></g>
-    <g class="orn" style="--dl:1.05s"><circle cx="240" cy="358" r="10" fill="#22C3B5"/><circle cx="237" cy="355" r="3" fill="#fff" opacity=".7"/></g>
-    <g class="orn" style="--dl:.75s"><circle cx="296" cy="346" r="10" fill="url(#ny-gold)"/></g>
-    <circle cx="200" cy="70" r="46" fill="url(#ny-starglow)"/>
-    <path class="star" fill="url(#ny-gold)" stroke="#B88A3B" stroke-width="1.5" d="M200 42 L208.8 61.9 L230.4 64 L214.2 78.5 L218.8 99.8 L200 88.8 L181.2 99.8 L185.8 78.5 L169.6 64 L191.2 61.9Z"/>
-    <g transform="translate(78 368)"><rect width="62" height="48" rx="5" fill="#084DA2"/><rect x="26" width="10" height="48" fill="#E9CF8F"/><rect y="-10" width="62" height="14" rx="3" fill="#0B5FC2"/><rect x="26" y="-10" width="10" height="14" fill="#E9CF8F"/><path d="M31 -10 C18 -28 8 -14 31 -10 C54 -14 44 -28 31 -10Z" fill="#E9CF8F"/></g>
-    <g transform="translate(262 380)"><rect width="56" height="38" rx="5" fill="#0CB3A7"/><rect x="23" width="10" height="38" fill="#E5484D"/><rect y="-9" width="56" height="12" rx="3" fill="#14C9BC"/><rect x="23" y="-9" width="10" height="12" fill="#E5484D"/><path d="M28 -9 C16 -25 6 -12 28 -9 C50 -12 40 -25 28 -9Z" fill="#E5484D"/></g>
-    <g transform="translate(152 392)"><rect width="40" height="26" rx="4" fill="#E5484D"/><rect x="16" width="8" height="26" fill="#FFF1C6"/><rect y="-7" width="40" height="9" rx="2" fill="#F0626A"/></g>
+
+    <!-- glow + fireworks -->
+    <circle class="halo" cx="300" cy="300" r="300" fill="url(#ny-glow)"/>
+    <use class="fw" href="#ny-burst" transform="translate(78 86) scale(1.2)" style="--dl:0s"/>
+    <use class="fw" href="#ny-burst" transform="translate(526 92) scale(1.35)" style="--dl:.9s"/>
+    <use class="fw" href="#ny-burst" transform="translate(64 492) scale(1.1)" style="--dl:1.7s"/>
+    <use class="fw" href="#ny-burst" transform="translate(536 500) scale(1.25)" style="--dl:2.4s"/>
+    <use class="fw" href="#ny-burst" transform="translate(300 24) scale(.7)" style="--dl:1.2s"/>
+
+    <!-- filigree crown: scroll pairs every 45° + fleurs on the four points -->
+    <g>
+     <g transform="rotate(22.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(67.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(112.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(157.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(202.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(247.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(292.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <g transform="rotate(337.5 300 300) translate(300 50)"><use href="#ny-scroll" transform="translate(6 0)"/><use href="#ny-scroll" transform="scale(-1 1) translate(6 0)"/></g>
+     <use href="#ny-fleur" transform="translate(300 62)"/>
+     <use href="#ny-fleur" transform="rotate(90 300 300) translate(300 62)"/>
+     <use href="#ny-fleur" transform="rotate(180 300 300) translate(300 62)"/>
+     <use href="#ny-fleur" transform="rotate(270 300 300) translate(300 62)"/>
+    </g>
+
+    <!-- medallion -->
+    <circle cx="300" cy="300" r="240" fill="none" stroke="#6E4512" stroke-width="12"/>
+    <circle cx="300" cy="300" r="240" fill="none" stroke="url(#ny-g)" stroke-width="8"/>
+    <circle cx="300" cy="300" r="226" fill="url(#ny-disc)"/>
+    <circle cx="300" cy="300" r="226" fill="url(#ny-pat)"/>
+    <g class="ring-spin"><circle cx="300" cy="300" r="226" fill="none" stroke="#F5D98F" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 14.2"/></g>
+    <circle cx="300" cy="300" r="212" fill="none" stroke="url(#ny-g)" stroke-width="3"/>
+    <circle cx="300" cy="300" r="196" fill="none" stroke="#E1BB69" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+    <g fill="#F5D98F"><use class="spk" href="#ny-spark" transform="translate(300 118) scale(1.1)" style="--dl:.2s"/><use class="spk" href="#ny-spark" transform="translate(196 150) scale(.7)" style="--dl:1s"/><use class="spk" href="#ny-spark" transform="translate(404 152) scale(.8)" style="--dl:1.6s"/><use class="spk" href="#ny-spark" transform="translate(150 230) scale(.5)" style="--dl:.6s"/><use class="spk" href="#ny-spark" transform="translate(452 236) scale(.55)" style="--dl:2s"/></g>
+    <path d="M232 168 Q300 140 368 168" fill="none" stroke="url(#ny-g)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="300" cy="152" r="5" fill="#E0313F" stroke="#F5D98F" stroke-width="2"/>
+
+    <!-- 2027 -->
+    <g filter="url(#ny-bevel)">
+     <text class="yr" x="300" y="330" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#ny-numv)" stroke="#5E3A0C" stroke-width="5" paint-order="stroke" stroke-linejoin="round">2027</text>
+     <text class="yr" x="300" y="330" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#ny-num)" opacity=".55">2027</text>
+    </g>
+
+    <!-- red ribbon -->
+    <path d="M132 398 L58 402 L84 432 L56 462 L130 458Z" fill="url(#ny-red2)" stroke="#E1BB69" stroke-width="2"/>
+    <path d="M468 398 L542 402 L516 432 L544 462 L470 458Z" fill="url(#ny-red2)" stroke="#E1BB69" stroke-width="2"/>
+    <path d="M118 376 Q300 432 482 376 L490 440 Q300 498 110 440Z" fill="url(#ny-red)" stroke="#6E4512" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M118 376 Q300 432 482 376 L490 440 Q300 498 110 440Z" fill="none" stroke="url(#ny-g)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M124 386 Q300 440 476 386" fill="none" stroke="#FF8A92" stroke-width="1.5" opacity=".6"/>
+    <path id="ny-rib-path" d="M120 428 Q300 482 480 428" fill="none"/>
+    <text class="rib" fill="url(#ny-gs)" stroke="#4A0812" stroke-width="1" paint-order="stroke"><textPath href="#ny-rib-path" startOffset="50%" text-anchor="middle" data-i18n="ny_rib">HAPPY NEW YEAR</textPath></text>
+
+    <!-- sparkles around -->
+    <g fill="#FFE7A8"><use class="spk" href="#ny-spark" transform="translate(40 300) scale(1.3)" style="--dl:0s"/><use class="spk" href="#ny-spark" transform="translate(562 300) scale(1.3)" style="--dl:1.3s"/><use class="spk" href="#ny-spark" transform="translate(150 40) scale(.8)" style="--dl:.7s"/><use class="spk" href="#ny-spark" transform="translate(452 44) scale(.9)" style="--dl:2.1s"/><use class="spk" href="#ny-spark" transform="translate(170 566) scale(.9)" style="--dl:1.8s"/><use class="spk" href="#ny-spark" transform="translate(430 570) scale(.8)" style="--dl:.4s"/><use class="spk" href="#ny-spark" transform="translate(16 170) scale(.6)" style="--dl:2.4s"/><use class="spk" href="#ny-spark" transform="translate(586 420) scale(.6)" style="--dl:1s"/></g>
    </svg>
   </div>
  </div>
- <div class="ground" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#fff" d="M0 40 C160 18 300 52 470 34 S800 12 980 36 S1290 58 1440 30 V70 H0Z"/></svg></div>
 </section>
-
 <!-- ================= SECTORS ================= -->
 <style>
 .sect{position:relative;z-index:2;background:#fff}

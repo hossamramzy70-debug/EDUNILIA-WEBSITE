@@ -2,7 +2,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync('components/season.js','utf8');
 global.window={};require('../localization/strings.js');const I=window.EDU_I18N;
-for(const k of ['ny_k','ny_merry','ny_t','ny_d','ny_cd','ny_days','ny_hours','ny_mins','ny_secs','ny_here','ny_b1','ny_b2','ny_sig'])for(const l of ['en','ar'])assert.ok(I[l][k],l+' '+k);
+for(const k of ['ny_k','ny_merry','ny_t','ny_rib','ny_d','ny_cd','ny_days','ny_hours','ny_mins','ny_secs','ny_here','ny_b1','ny_b2','ny_sig'])for(const l of ['en','ar'])assert.ok(I[l][k],l+' '+k);
 function run(iso){
  const el=()=>({hidden:false,textContent:''});const u={d:el(),h:el(),m:el(),s:el()},ol=el(),lab=el(),here=Object.assign(el(),{hidden:true});
  const cd={querySelector:q=>q==='ol'?ol:q==='.here'?here:q.startsWith('b[data-i18n')?lab:u[q.match(/data-u="(.)"/)[1]]};

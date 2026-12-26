@@ -45,14 +45,16 @@ function snow(host, canvas, opts) {
   function size() {
     w = host.clientWidth; h = host.clientHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = Math.round(Math.min(opts.max, w * h / opts.per));
-    flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 2.2 + Math.random() * opts.r, v: .35 + Math.random() * .9,
-      a: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .03, o: .55 + Math.random() * .45, tw: Math.random() * 6.28, c: pick() }));
+    /* random mix of sizes: many small, some medium, a few big stars */
+    const sz = () => { const k = Math.random(); return opts.r * (k < .55 ? 1.4 + Math.random() * 1.8 : k < .87 ? 3.6 + Math.random() * 2.6 : 7 + Math.random() * 6); };
+    flakes = Array.from({ length: n }, () => { const r = sz(); return { x: Math.random() * w, y: Math.random() * h, r, v: .3 + Math.random() * .5 + r * .06,
+      a: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .04, o: .55 + Math.random() * .45, tw: Math.random() * 6.28, c: pick() }; });
   }
   function frame() {
     x.clearRect(0, 0, w, h);
     for (const f of flakes) {
       f.y += f.v; f.a += .01; f.x += Math.sin(f.a) * .45; f.rot += f.vr; f.tw += .05;
-      if (f.y > h + 10) { f.y = -10; f.x = Math.random() * w; }
+      if (f.y > h + f.r + 4) { f.y = -f.r - 4; f.x = Math.random() * w; }
       const o = f.o * (.7 + .3 * Math.sin(f.tw));
       x.fillStyle = `rgba(${f.c},${o})`; x.shadowColor = `rgba(${f.c},.9)`; x.shadowBlur = f.r * 2.2;
       star(x, f.x, f.y, f.r, f.rot); x.fill();
@@ -66,7 +68,7 @@ function snow(host, canvas, opts) {
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; seen ? start() : stop(); }).observe(host); else start();
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : seen && start());
 }
-snow(sec, sec.querySelector('canvas.snow'), { max: 110, per: 10000, r: 4.5, colors: [['255,215,120', .5], ['255,248,230', .32], ['255,80,95', .18]] });
+snow(sec, sec.querySelector('canvas.snow'), { max: 110, per: 10000, r: 1, colors: [['255,215,120', .5], ['255,248,230', .32], ['255,80,95', .18]] });
 const hero = document.querySelector('.hero');
-if (hero) snow(hero, null, { max: 80, per: 13000, r: 3.8, colors: [['255,255,255', .55], ['255,215,120', .3], ['255,90,105', .15]] });
+if (hero) snow(hero, null, { max: 80, per: 13000, r: .85, colors: [['255,255,255', .55], ['255,215,120', .3], ['255,90,105', .15]] });
 })();

@@ -103,6 +103,124 @@
  </div>
 </section>
 
+<!-- ================= NEW YEAR 2027 GREETING (hides itself after 15 Jan 2027, see components/season.js) ================= -->
+<style>
+.ny{position:relative;overflow:hidden;padding:clamp(70px,8vw,110px) 0 clamp(56px,7vw,90px);color:var(--ink);
+ background:radial-gradient(45% 60% at 80% 30%,rgb(233 207 143/.35),transparent 70%),radial-gradient(40% 55% at 10% 80%,rgb(12 179 167/.14),transparent 70%),linear-gradient(180deg,#fff 0%,#F2F9FC 40%,#E4F1F7 100%)}
+.ny[hidden]{display:none}
+.ny canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ny .lights{position:absolute;inset:0 0 auto;height:64px;z-index:1;pointer-events:none}
+.ny .lights svg{position:absolute;inset:0;width:100%;height:30px}
+.ny .lights path{fill:none;stroke:#2B3F4E;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.ny .bulbs{position:absolute;inset:6px 0 auto;display:flex;justify-content:space-around;margin:0;padding:0 1%;list-style:none}
+.ny .bulbs li{width:11px;height:17px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 12px 3px var(--c);position:relative;animation:glow 1.6s ease-in-out infinite;animation-delay:var(--dl)}
+.ny .bulbs li::before{content:"";position:absolute;top:-5px;left:2px;width:7px;height:6px;border-radius:2px;background:#2B3F4E}
+.ny .bulbs li:nth-child(odd){margin-top:9px}
+.ny .bulbs li:nth-child(4n+1){--c:#E9CF8F;--dl:0s}.ny .bulbs li:nth-child(4n+2){--c:#E5484D;--dl:.4s}.ny .bulbs li:nth-child(4n+3){--c:#22C3B5;--dl:.8s}.ny .bulbs li:nth-child(4n+4){--c:#3B82F6;--dl:1.2s}
+@keyframes glow{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+@media(max-width:700px){.ny .bulbs li:nth-child(n+15){display:none}}
+.ny .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,60px);align-items:center}
+.ny .kicker{color:#B3261E;display:flex;align-items:center;gap:8px}
+.ny .kicker .ico{width:20px;height:20px;color:#B3261E}
+.ny .merry{margin:0;font:italic 700 clamp(22px,2.6vw,30px)/1.2 Montserrat,sans-serif;color:#0F7A5C}
+[dir=rtl] .ny .merry{font:700 clamp(24px,2.8vw,32px)/1.3 Cairo,sans-serif}
+.ny h2{margin:6px 0 0;font-size:clamp(30px,4vw,48px)}
+.ny .year{display:flex;gap:.04em;margin:4px 0 6px;font:800 clamp(78px,12vw,156px)/1 Montserrat,sans-serif;letter-spacing:-.02em;direction:ltr;justify-content:flex-start}
+[dir=rtl] .ny .year{justify-content:flex-end}
+.ny .year span{background:linear-gradient(100deg,#9C7428 0%,#E9CF8F 22%,#FFF4D2 34%,#D4AF67 48%,#B88A3B 62%,#F3D99C 80%,#A97F33 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgb(184 138 59/.35));animation:shine 5s linear infinite,pop .8s backwards;animation-delay:0s,calc(var(--i)*.12s)}
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.8)}}
+.ny .d{margin:0 0 22px;color:var(--mute);font-size:17px;max-width:34em}
+.ny .cd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 24px}
+.ny .cd>b{font-size:15px;color:var(--sapph)}
+.ny .cd ol{display:flex;gap:8px;margin:0;padding:0;list-style:none;direction:ltr}
+[dir=rtl] .ny .cd ol{flex-direction:row-reverse}
+.ny .cd li{display:grid;justify-items:center;min-width:64px;padding:8px 6px 6px;border-radius:14px;background:linear-gradient(160deg,#0B4F73,#084DA2);color:#fff;box-shadow:0 8px 20px rgb(8 77 162/.22),inset 0 1px 0 rgb(255 255 255/.18)}
+.ny .cd li b{font:800 24px/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.ny .cd li span{font-size:12px;color:#CFE6EE}
+.ny .cd .here{font:800 22px Cairo,Montserrat,sans-serif;color:#0F7A5C}
+.ny .acts{display:flex;flex-wrap:wrap;gap:10px}
+.ny .btn.red{background:linear-gradient(180deg,#E5484D,#B3261E);color:#fff;box-shadow:0 6px 18px rgb(179 38 30/.3)}
+.ny .btn.red:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(179 38 30/.4)}
+.ny .sig{margin:18px 0 0;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
+.ny .sig img{width:42px;height:auto}
+.ny .art{position:relative;justify-self:center;width:min(100%,440px)}
+.ny .art::before{content:"";position:absolute;inset:8% 6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 236 180/.85),rgb(233 207 143/.25) 55%,transparent);filter:blur(6px)}
+.ny .art svg{position:relative;width:100%;height:auto;overflow:visible}
+.ny .orn{animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--dl,0s);transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{50%{opacity:.55;transform:scale(.82)}}
+.ny .star{transform-box:fill-box;transform-origin:center;animation:spin 9s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(10deg) scale(1.08)}}
+.ny .ground{position:absolute;inset:auto 0 0;height:70px;z-index:1;pointer-events:none}
+.ny .ground svg{width:100%;height:100%;display:block}
+@media(max-width:900px){.ny .wrap{grid-template-columns:1fr;text-align:start}.ny .art{order:-1;width:min(78%,330px)}}
+@media(max-width:600px){.ny .acts .btn{width:100%;justify-content:center}.ny .cd li{min-width:58px}}
+</style>
+<section class="ny" id="new-year" data-until="2027-01-15T00:00:00+02:00" data-target="2027-01-01T00:00:00+02:00" aria-labelledby="ny-t">
+ <canvas class="snow" data-snow="soft" aria-hidden="true"></canvas>
+ <div class="lights" aria-hidden="true">
+  <svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 4 Q4.2 16 8.3 4 T16.6 4 T25 4 T33.3 4 T41.6 4 T50 4 T58.3 4 T66.6 4 T75 4 T83.3 4 T91.6 4 T100 4"/></svg>
+  <ul class="bulbs"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+ </div>
+ <div class="wrap">
+  <div class="copy reveal">
+   <p class="kicker"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><span data-i18n="ny_k">SEASON'S GREETINGS FROM EDUNILIA</span></p>
+   <p class="merry" data-i18n="ny_merry">Merry Christmas</p>
+   <h2 id="ny-t" data-i18n="ny_t">Happy New Year</h2>
+   <div class="year" aria-label="2027"><span style="--i:0">2</span><span style="--i:1">0</span><span style="--i:2">2</span><span style="--i:3">7</span></div>
+   <p class="d" data-i18n="ny_d"></p>
+   <div class="cd" id="ny-cd" aria-live="off">
+    <b data-i18n="ny_cd">Countdown to 2027</b>
+    <ol>
+     <li><b data-u="d">0</b><span data-i18n="ny_days">Days</span></li>
+     <li><b data-u="h">0</b><span data-i18n="ny_hours">Hours</span></li>
+     <li><b data-u="m">0</b><span data-i18n="ny_mins">Minutes</span></li>
+     <li><b data-u="s">0</b><span data-i18n="ny_secs">Seconds</span></li>
+    </ol>
+    <span class="here" hidden data-i18n="ny_here">Welcome, 2027!</span>
+   </div>
+   <div class="acts">
+    <a class="btn red" href="#products"><span data-i18n="ny_b1">Start 2027 with our products</span><svg class="ico arrow"><use href="icons/sprite.svg#i-arrow"/></svg></a>
+    <a class="btn line" href="https://wa.me/201141480402" target="_blank" rel="noopener" data-i18n="ny_b2">Send us your wishes</a>
+   </div>
+   <p class="sig"><img src="logos/edunilia-mark.webp" alt="" width="540" height="382" loading="lazy" decoding="async"><span data-i18n="ny_sig">The EDUNILIA Technology team</span></p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 400 460">
+    <defs>
+     <linearGradient id="ny-tree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1FA88E"/><stop offset=".55" stop-color="#0F7A5C"/><stop offset="1" stop-color="#0A5A48"/></linearGradient>
+     <linearGradient id="ny-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1C6"/><stop offset=".5" stop-color="#E1BB69"/><stop offset="1" stop-color="#B88A3B"/></linearGradient>
+     <radialGradient id="ny-starglow"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="200" cy="420" rx="150" ry="18" fill="#C9E2EC" opacity=".8"/>
+    <rect x="184" y="360" width="32" height="46" rx="5" fill="#7A4E2D"/>
+    <path fill="url(#ny-tree)" d="M200 240 L330 370 Q200 392 70 370Z"/>
+    <path fill="url(#ny-tree)" d="M200 160 L300 290 Q200 310 100 290Z"/>
+    <path fill="url(#ny-tree)" d="M200 86 L268 206 Q200 224 132 206Z"/>
+    <path fill="#fff" opacity=".85" d="M70 370 Q200 392 330 370 Q312 380 290 377 Q270 386 250 380 Q228 390 205 382 Q182 391 160 381 Q138 388 118 378 Q96 384 70 370Z"/>
+    <path fill="#fff" opacity=".8" d="M100 290 Q200 310 300 290 Q284 300 262 296 Q240 306 218 299 Q196 308 176 299 Q152 306 132 297 Q114 302 100 290Z"/>
+    <path fill="#fff" opacity=".8" d="M132 206 Q200 224 268 206 Q254 216 236 212 Q216 222 198 214 Q178 222 160 213 Q144 218 132 206Z"/>
+    <path fill="none" stroke="url(#ny-gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9" d="M150 196 Q205 222 252 182 M118 276 Q200 312 282 262 M92 356 Q200 392 316 342"/>
+    <g class="orn" style="--dl:0s"><circle cx="172" cy="182" r="9" fill="#E5484D"/><circle cx="169" cy="179" r="2.5" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--dl:.6s"><circle cx="232" cy="190" r="8" fill="url(#ny-gold)"/></g>
+    <g class="orn" style="--dl:1.2s"><circle cx="140" cy="268" r="10" fill="#3B82F6"/><circle cx="137" cy="265" r="3" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--dl:.3s"><circle cx="205" cy="282" r="10" fill="url(#ny-gold)"/></g>
+    <g class="orn" style="--dl:.9s"><circle cx="262" cy="266" r="9" fill="#E5484D"/><circle cx="259" cy="263" r="2.5" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--dl:1.5s"><circle cx="112" cy="350" r="10" fill="url(#ny-gold)"/></g>
+    <g class="orn" style="--dl:.45s"><circle cx="176" cy="362" r="11" fill="#E5484D"/><circle cx="172" cy="358" r="3" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--dl:1.05s"><circle cx="240" cy="358" r="10" fill="#22C3B5"/><circle cx="237" cy="355" r="3" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--dl:.75s"><circle cx="296" cy="346" r="10" fill="url(#ny-gold)"/></g>
+    <circle cx="200" cy="70" r="46" fill="url(#ny-starglow)"/>
+    <path class="star" fill="url(#ny-gold)" stroke="#B88A3B" stroke-width="1.5" d="M200 42 L208.8 61.9 L230.4 64 L214.2 78.5 L218.8 99.8 L200 88.8 L181.2 99.8 L185.8 78.5 L169.6 64 L191.2 61.9Z"/>
+    <g transform="translate(78 368)"><rect width="62" height="48" rx="5" fill="#084DA2"/><rect x="26" width="10" height="48" fill="#E9CF8F"/><rect y="-10" width="62" height="14" rx="3" fill="#0B5FC2"/><rect x="26" y="-10" width="10" height="14" fill="#E9CF8F"/><path d="M31 -10 C18 -28 8 -14 31 -10 C54 -14 44 -28 31 -10Z" fill="#E9CF8F"/></g>
+    <g transform="translate(262 380)"><rect width="56" height="38" rx="5" fill="#0CB3A7"/><rect x="23" width="10" height="38" fill="#E5484D"/><rect y="-9" width="56" height="12" rx="3" fill="#14C9BC"/><rect x="23" y="-9" width="10" height="12" fill="#E5484D"/><path d="M28 -9 C16 -25 6 -12 28 -9 C50 -12 40 -25 28 -9Z" fill="#E5484D"/></g>
+    <g transform="translate(152 392)"><rect width="40" height="26" rx="4" fill="#E5484D"/><rect x="16" width="8" height="26" fill="#FFF1C6"/><rect y="-7" width="40" height="9" rx="2" fill="#F0626A"/></g>
+   </svg>
+  </div>
+ </div>
+ <div class="ground" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#fff" d="M0 40 C160 18 300 52 470 34 S800 12 980 36 S1290 58 1440 30 V70 H0Z"/></svg></div>
+</section>
+
 <!-- ================= SECTORS ================= -->
 <style>
 .sect{position:relative;z-index:2;background:#fff}
@@ -233,7 +351,7 @@
 </main>
 
 
-<script src="localization/strings.js?v=site-imp-2"></script>
+<script src="localization/strings.js?v=ny2027"></script>
 <script src="products/products.js"></script>
 <script src="products/catalog.js"></script>
 <script src="components/shell.js?v=site-imp-2"></script>
@@ -241,5 +359,6 @@
 <script src="components/assistant-faq.js"></script>
 <script src="components/market-data.js?v=2"></script>
 <script src="components/assistant.js?v=2"></script>
+<script src="components/season.js?v=ny2027"></script>
 </body>
 </html>

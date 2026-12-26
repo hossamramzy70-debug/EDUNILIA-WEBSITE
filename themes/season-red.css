@@ -1,0 +1,57 @@
+/* EDUNILIA — seasonal red, white and gold theme for the homepage (New Year 2027).
+   Active only while <html> has class "xmas": index.html adds it until 15 Jan 2027 (same date as the greeting),
+   then the page goes back to the normal teal/sapphire brand colours by itself. Nothing here changes other pages. */
+html.xmas{--teal:#C8202E;--sapph:#A3121F;--deep:#5A0A14;--ink:#3B0B14;--mute:#6E4A50;--line:#F1DADC;--bg:#FFF6F4}
+
+/* header */
+.xmas .hd{box-shadow:0 2px 14px rgb(122 15 28/.08)}
+.xmas .brand i{color:#A3121F}
+.xmas .nav a{color:#5A0A14}.xmas .nav a:hover{color:#A3121F;background:#FDEDEE}
+.xmas .lang,.xmas .burger{border-color:#E9C3C7;color:#A3121F}
+
+/* hero */
+.xmas .hero{background:radial-gradient(55% 75% at 72% 38%,rgb(255 196 120/.28),transparent 70%),radial-gradient(50% 70% at 18% 20%,rgb(160 20 40/.7),transparent 70%),linear-gradient(115deg,#4A0710 0%,#7A0F1C 40%,#9E1626 65%,#5A0A14 100%)}
+.xmas .hero .sub{color:#FFF1E6}.xmas .hero .lead{color:#F6DCD6}
+.xmas .net path{stroke:rgb(255 215 140/.5)}
+.xmas .tile{color:#FFF1D6;background:linear-gradient(150deg,rgb(255 255 255/.18),rgb(255 200 120/.08));border-color:rgb(243 217 156/.7);box-shadow:0 0 22px rgb(255 190 110/.3),inset 0 0 14px rgb(255 220 160/.2)}
+.xmas .tile.e{background:linear-gradient(150deg,rgb(255 255 255/.26),rgb(255 210 140/.14));border-color:rgb(255 236 190/.85);box-shadow:0 0 40px rgb(255 200 120/.45),inset 0 0 20px rgb(255 230 180/.3)}
+.xmas .hand{filter:sepia(.8) saturate(1.25) hue-rotate(-14deg) brightness(1.02)}
+.xmas .pulse{background:radial-gradient(#fff,rgb(255 220 150/.6) 40%,transparent 70%)}
+.xmas #wt stop{stop-color:#C8202E}.xmas #wt stop:nth-child(2){stop-color:#E8434F}
+
+/* video */
+.xmas .vid{background:radial-gradient(120% 140% at 85% 0%,#9E1626 0%,#5A0A14 45%,#2A050B 100%)}
+.xmas .vid .screen{background:linear-gradient(135deg,#F2C94C,#E8434F 55%,#5A0A14);box-shadow:0 30px 70px rgb(0 0 0/.45),0 0 60px rgb(232 67 79/.25)}
+.xmas .vid video{background:#2A050B}
+.xmas .vid .btn.wa{background:linear-gradient(180deg,#F0D89A,#D4AF67 55%,#C79B4B);color:#2A050B;border-color:#E9CF8F}
+
+/* sectors strip */
+.xmas .sect .grid{box-shadow:0 18px 40px rgb(122 15 28/.1)}
+.xmas .sc .ico{color:#B3141F}.xmas .sc:hover{background:linear-gradient(180deg,#FFF3F1,#fff)}
+
+/* product hub */
+.xmas .feat{box-shadow:0 20px 50px rgb(122 15 28/.12)}
+.xmas .feat .art{background:linear-gradient(135deg,#5A0A14,#9E1626 55%,#7A0F1C)}
+.xmas .feat .screen{background:#2A050B}
+.xmas .screen .kp div{background:linear-gradient(150deg,rgb(232 67 79/.35),rgb(212 175 103/.3))}
+.xmas .meta span{background:#FBEDEE}
+.xmas .line{border-color:#E9C3C7}
+.xmas .pc:hover{box-shadow:0 14px 30px rgb(122 15 28/.1)}
+.xmas .t-live{background:#FDE8EA;color:#A3121F}.xmas .t-soon{background:#F7ECEC;color:#6E4A50}
+
+/* downloads, about, values */
+.xmas .pl{background:linear-gradient(180deg,#fff,#FFF8F6)}
+.xmas .about{background:linear-gradient(180deg,#fff,#FBEDEE)}
+.xmas .values{background:linear-gradient(100deg,#5A0A14,#9E1626 45%,#7A0F1C)}
+.xmas .vl span{color:#F6D5D0}
+
+/* footer */
+.xmas .ft{background:#2A050B;color:#F3DEDA}
+.xmas .ft .brand i{color:#F3D99C}.xmas .ft a{color:#FBEDEB}.xmas .ft small{color:#D9A9A9}
+
+/* demo dialog + chat assistant */
+.xmas dialog input,.xmas dialog select,.xmas dialog textarea,.xmas .ae-form input{border-color:#E9C3C7}
+.xmas dialog::backdrop{background:rgb(42 5 11/.55)}
+.xmas .ae-launch{background:linear-gradient(115deg,#7A0F1C,#B3141F)!important;box-shadow:0 10px 26px rgb(122 15 28/.35)}
+.xmas .ae-hd{background:linear-gradient(115deg,#5A0A14,#7A0F1C 45%,#9E1626 80%)}
+.xmas .ae-links a,.xmas .ae-links button,.xmas .ae-chips button{border-color:#E9C3C7}

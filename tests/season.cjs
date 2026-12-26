@@ -15,4 +15,5 @@ let r=run('2026-12-26T20:00:00+02:00');assert.equal(r.sec.hidden,false);assert.e
 r=run('2027-01-01T00:00:01+02:00');assert.equal(r.sec.hidden,false);assert.equal(r.ol.hidden,true);assert.equal(r.here.hidden,false);
 r=run('2027-01-15T00:00:00+02:00');assert.equal(r.sec.hidden,true);
 const html=fs.readFileSync('index.html','utf8');assert.ok(html.includes('id="new-year"')&&html.includes('components/season.js'));
-console.log('PASS: greeting texts in both languages, countdown, "Welcome 2027" after midnight, section hides itself on 15 Jan 2027.');
+assert.ok(html.includes('themes/season-red.css')&&html.includes("classList.add('xmas')")&&html.includes("2027-01-15T00:00:00+02:00')){document"),'red theme until 15 Jan');
+console.log('PASS: red season theme wired until 15 Jan 2027, greeting texts in both languages, countdown, "Welcome 2027" after midnight, section hides itself on 15 Jan 2027.');

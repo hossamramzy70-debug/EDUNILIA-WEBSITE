@@ -1,0 +1,58 @@
+# مراقبة المواقع: بتفتح كل موقع كل 10 دقايق من برّه السيرفر.
+# لو موقع ما ردّش 3 مرات ورا بعض، بتفتح تنبيه (Issue) وGitHub بيبعت إيميل لصاحب الحساب. ولما يرجع بتقفله لوحدها.
+name: Monitor sites
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+permissions:
+  issues: write
+concurrency:
+  group: monitor
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - name: Check every site
+        shell: bash
+        run: |
+          set -u
+          # الاسم | الرابط | كلام لازم يكون في الصفحة
+          SITES='KEDU|https://demo.kedu.edunilia.tech/|KEDU
+          EDUNILIA|https://edunilia.tech/|EDUNILIA
+          Friends stores|https://friends.edunilia.tech/|<title>
+          ERBAH|https://erbah.edunilia.tech/|<title>
+          PHARAOH|https://pharaoh.edunilia.tech/|PHARAOH'
+          up() { curl -fsSL --max-time 25 -o page "$1" 2>/dev/null && grep -aqiF -- "$2" page; }
+          bad=''
+          while IFS='|' read -r name url want; do
+            name="${name#"${name%%[![:space:]]*}"}"
+            ok=0
+            for try in 1 2 3; do
+              if up "$url" "$want"; then ok=1; break; fi
+              [ "$try" = 3 ] || sleep 25
+            done
+            echo "$name: $ok"
+            [ "$ok" = 1 ] || bad="$bad- $name: $url"$'\n'
+          done <<< "$SITES"
+
+          gh label create monitor --color B60205 --description 'Site monitor' 2>/dev/null || true
+          open=$(gh issue list --label monitor --state open --limit 1 --json number --jq '.[0].number // empty')
+          ever=$(gh issue list --label monitor --state all --limit 1 --json number --jq '.[0].number // empty')
+          now=$(TZ=Africa/Cairo date '+%d/%m/%Y %H:%M')
+          if [ -n "$bad" ]; then
+            if [ -z "$open" ]; then
+              gh issue create --label monitor --assignee "$OWNER" --title "تنبيه: فيه موقع مش بيرد ($now)" --body "$(printf '@%s المواقع دي مش بترد من الساعة %s بتوقيت القاهرة:\n\n%s\nالتنبيه ده هيتقفل لوحده لما ترجع.' "$OWNER" "$now" "$bad")"
+            fi
+          elif [ -n "$open" ]; then
+            gh issue comment "$open" --body "كل المواقع رجعت تشتغل. الساعة $now بتوقيت القاهرة."
+            gh issue close "$open"
+          elif [ -z "$ever" ]; then
+            n=$(gh issue create --label monitor --assignee "$OWNER" --title 'تجربة: مراقبة المواقع اشتغلت' --body "@$OWNER دي رسالة تجربة. لو وصلتك على الإيميل يبقى التنبيهات شغالة. كل المواقع بترد دلوقتي ($now).")
+            gh issue close "$n"
+          fi

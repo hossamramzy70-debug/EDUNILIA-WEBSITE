@@ -102,6 +102,7 @@ public class MainActivity extends AppCompatActivity {
     private long introStart;
     private boolean pageReady;
     private String bridgeJs = "";
+    private final AppUpdateCheck appUpdateCheck = new AppUpdateCheck();
 
     private final ActivityResultLauncher<Intent> filePicker = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -201,7 +202,16 @@ public class MainActivity extends AppCompatActivity {
                 return true;
             }
             @Override public void onPageFinished(WebView view, String url) {
-                if (!isPopup) { splashDone = true; CookieManager.getInstance().flush(); onPageReady(); openPending(); registerNotify(); }
+                if (!isPopup) {
+                    splashDone = true;
+                    CookieManager.getInstance().flush();
+                    onPageReady();
+                    openPending();
+                    registerNotify();
+                    if (APP_HOST.equals(Uri.parse(url).getHost()) && isOnline()) {
+                        appUpdateCheck.check(MainActivity.this, view, MainActivity.this::openOutside);
+                    }
+                }
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (!isPopup && req.isForMainFrame()) { showOffline(true); splashDone = true; onPageReady(); }
@@ -609,6 +619,13 @@ public class MainActivity extends AppCompatActivity {
 
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
     @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); InboxNotifier.schedule(this); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onResume() {
+        super.onResume();
+        web.onResume();
+        String url = web.getUrl();
+        if (pageReady && url != null && APP_HOST.equals(Uri.parse(url).getHost()) && isOnline()) {
+            appUpdateCheck.check(this, web, this::openOutside);
+        }
+    }
     @Override protected void onDestroy() { closePopup(); if (web != null) web.destroy(); super.onDestroy(); }
 }
